@@ -40,6 +40,12 @@ export const metadata: Metadata = {
   creator: 'Reunion Global Private Ltd.',
   publisher: 'Reunion Global Private Ltd.',
   manifest: '/site.webmanifest',
+  // Stable /reunion-src-logo.jpeg (no Next hashed favicon.ico) — same as pre–Nov-2025 SERP setup.
+  icons: {
+    icon: [{ url: '/reunion-src-logo.jpeg', type: 'image/jpeg', sizes: '512x512' }],
+    apple: [{ url: '/reunion-src-logo.jpeg', type: 'image/jpeg', sizes: '512x512' }],
+    shortcut: '/reunion-src-logo.jpeg',
+  },
   alternates: {
     canonical: 'https://www.reunionglobal.in',
   },
@@ -84,7 +90,7 @@ const organizationSchema = {
   legalName: 'Reunion Global Private Ltd.',
   alternateName: 'Reunion Global',
   url: 'https://www.reunionglobal.in',
-  logo: 'https://www.reunionglobal.in/reunion-logo-black.png',
+  logo: 'https://www.reunionglobal.in/reunion-src-logo.jpeg',
   description: HOME_DESCRIPTION,
   email: REUNION_CONTACT_EMAIL,
   telephone: REUNION_PHONE_TEL,

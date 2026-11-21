@@ -9,6 +9,7 @@ const BASE = (process.env.CRAWL_BASE_URL ?? "https://www.reunionglobal.in").repl
 );
 const UA = "Googlebot/2.1 (+http://www.google.com/bot.html)";
 const ICON_UA = "Googlebot-Image/1.0";
+const SERP_LOGO = "/reunion-src-logo.jpeg";
 const CONCURRENCY = 10;
 
 /** @param {string} html */
@@ -18,6 +19,11 @@ function iconLinkTags(html) {
     .filter((tag) => /\brel\s*=\s*["'](?:shortcut\s+icon|icon)["']/i.test(tag));
 }
 
+/** @param {string} tag */
+function hrefFromTag(tag) {
+  return tag.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
+}
+
 /** @param {string} url */
 async function checkPage(url) {
   const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow" });
@@ -25,13 +31,14 @@ async function checkPage(url) {
   const issues = [];
   if (res.status !== 200) issues.push(`HTTP ${res.status}`);
   const icons = iconLinkTags(html);
-  if (icons.length !== 1) issues.push(`rel=icon count ${icons.length} (want 1)`);
-  for (const tag of icons) {
-    if (/reunion-src-logo\.jpeg/i.test(tag)) issues.push("JPEG used as rel=icon");
-    if (!/\/favicon\.ico/i.test(tag)) issues.push(`unexpected icon href: ${tag}`);
+  if (!icons.length) issues.push("no rel=icon / shortcut icon");
+  const hrefs = icons.map(hrefFromTag);
+  const primary = hrefs.find((h) => h.includes("reunion-src-logo.jpeg"));
+  if (!primary) {
+    issues.push(`expected ${SERP_LOGO} in icon link, got: ${hrefs.join(", ") || "(none)"}`);
   }
-  if (/\brel\s*=\s*["']shortcut\s+icon["']/i.test(html)) {
-    issues.push("shortcut icon present");
+  if (hrefs.some((h) => /favicon\.ico/i.test(h))) {
+    issues.push("favicon.ico still in rel=icon (use reunion-src-logo.jpeg only)");
   }
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
   if (!title) issues.push("missing <title>");
@@ -68,19 +75,17 @@ async function main() {
     })
   );
 
-  const favRes = await fetch(`${BASE}/favicon.ico`, {
+  const logoRes = await fetch(`${BASE}${SERP_LOGO}`, {
     headers: { "User-Agent": ICON_UA },
   });
   const manifestRes = await fetch(`${BASE}/site.webmanifest`, {
     headers: { "User-Agent": UA },
   });
   const assetIssues = [];
-  if (!favRes.ok) assetIssues.push(`favicon.ico HTTP ${favRes.status}`);
+  if (!logoRes.ok) assetIssues.push(`${SERP_LOGO} HTTP ${logoRes.status}`);
   else {
-    const ct = favRes.headers.get("content-type") ?? "";
-    if (!/icon|octet-stream/i.test(ct)) {
-      assetIssues.push(`favicon.ico content-type: ${ct}`);
-    }
+    const ct = logoRes.headers.get("content-type") ?? "";
+    if (!/jpeg|jpg/i.test(ct)) assetIssues.push(`${SERP_LOGO} content-type: ${ct}`);
   }
   if (!manifestRes.ok) assetIssues.push(`site.webmanifest HTTP ${manifestRes.status}`);
 
@@ -89,7 +94,7 @@ async function main() {
   console.log(`  Sitemap URLs: ${locs.length}`);
   console.log(`  Pages OK: ${locs.length - bad.length}/${locs.length}`);
   console.log(
-    `  favicon.ico: ${favRes.status} (${favRes.headers.get("content-type") ?? "?"})`
+    `  ${SERP_LOGO}: ${logoRes.status} (${logoRes.headers.get("content-type") ?? "?"})`
   );
   console.log(`  site.webmanifest: ${manifestRes.status}`);
 
