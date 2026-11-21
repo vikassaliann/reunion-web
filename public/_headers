@@ -2,16 +2,16 @@
   Cache-Control: public,max-age=31536000,immutable
 
 /reunion-src-logo.jpeg
-  Cache-Control: public,max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /favicon-48.png
-  Cache-Control: public,max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /favicon-96.png
-  Cache-Control: public,max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /favicon.ico
-  Cache-Control: public,max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /site.webmanifest
   Cache-Control: public,max-age=86400

@@ -78,6 +78,9 @@ async function main() {
   const logoRes = await fetch(`${BASE}${SERP_LOGO}`, {
     headers: { "User-Agent": ICON_UA },
   });
+  const icoRes = await fetch(`${BASE}/favicon.ico`, {
+    headers: { "User-Agent": ICON_UA },
+  });
   const manifestRes = await fetch(`${BASE}/site.webmanifest`, {
     headers: { "User-Agent": UA },
   });
@@ -87,6 +90,15 @@ async function main() {
     const ct = logoRes.headers.get("content-type") ?? "";
     if (!/jpeg|jpg/i.test(ct)) assetIssues.push(`${SERP_LOGO} content-type: ${ct}`);
   }
+  if (!icoRes.ok) assetIssues.push(`/favicon.ico HTTP ${icoRes.status}`);
+  else {
+    const ct = icoRes.headers.get("content-type") ?? "";
+    if (!/icon|octet-stream/i.test(ct)) {
+      assetIssues.push(`/favicon.ico unexpected content-type: ${ct}`);
+    }
+    const len = Number(icoRes.headers.get("content-length") ?? 0);
+    if (len > 0 && len < 500) assetIssues.push(`/favicon.ico suspiciously small (${len} bytes)`);
+  }
   if (!manifestRes.ok) assetIssues.push(`site.webmanifest HTTP ${manifestRes.status}`);
 
   const bad = results.filter((r) => r.issues.length);
@@ -95,6 +107,9 @@ async function main() {
   console.log(`  Pages OK: ${locs.length - bad.length}/${locs.length}`);
   console.log(
     `  ${SERP_LOGO}: ${logoRes.status} (${logoRes.headers.get("content-type") ?? "?"})`
+  );
+  console.log(
+    `  /favicon.ico: ${icoRes.status} (${icoRes.headers.get("content-type") ?? "?"})`
   );
   console.log(`  site.webmanifest: ${manifestRes.status}`);
 
