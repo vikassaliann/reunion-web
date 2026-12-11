@@ -152,12 +152,12 @@ export const PROPERTY_SEO: Record<string, PropertySeoEntry> = {
       "Looking for a private stay near Jog Falls? Reunion Serene is a 4-bedroom Malnad pool villa near Shivamogga for up to 8 guests.",
   },
   "reunion-velvet-tides": {
-    title: "REUNION Velvet Tides | Enquire for Availability | REUNION",
+    title: "REUNION Velvet Tides | Beach Stay in Udupi",
     description:
-      "Reunion Velvet Tides — enquire with REUNION for availability. Exact location and amenities will be published after Fact Register confirmation.",
-    h1: "Reunion Velvet Tides — Enquire with REUNION",
+      "Velvet Tides by REUNION — a beach stay in Udupi for couples and families. Enquire for availability, occupancy and booking details.",
+    h1: "Velvet Tides — Beach Stay in Udupi",
     lead:
-      "Reunion Velvet Tides is open for enquiry. Location, occupancy and amenities will be confirmed before booking — message REUNION for current status.",
+      "Velvet Tides is a REUNION beach stay in Udupi. Share your dates and group size to confirm availability and full stay details.",
   },
   "ocean-cafe": {
     title: "Ocean Café, Mattu Beach | Beach Café in Udupi | REUNION",

@@ -18,6 +18,7 @@ export const PROPERTY_GUESTS: Record<string, string> = {
   "de-homes": "16 rooms",
   "d-square": "Hotel rooms",
   "reunion-serene": "Up to 8 guests",
+  "reunion-velvet-tides": "Contact us",
 };
 
 /** Distance line for city / hotel listing cards (On-Page Report). */

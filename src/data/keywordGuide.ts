@@ -98,6 +98,39 @@ export const KEYWORD_PAGE_SEO: Record<string, KeywordPageSeo> = {
       { label: "Top 10 beaches in Udupi", href: "/blogs/top-10-beaches-to-visit-in-udupi" },
     ],
   },
+  "/properties/category/beach-stays": {
+    title: "Beach Stays in Udupi | Velvet Tides | REUNION",
+    description:
+      "Beach stays in Udupi by REUNION — Velvet Tides and coastal getaways for couples and families. Enquire to book your dates.",
+    h1: "Beach Stays in Udupi",
+    lead: "REUNION beach stays in Udupi — coastal getaways by the Arabian Sea, starting with Velvet Tides for couples, families and small groups.",
+    imageAlt: "Velvet Tides beach stay by REUNION in Udupi",
+    sections: [
+      {
+        heading: "Velvet Tides Beach Stay",
+        body: "Velvet Tides is a REUNION beach stay in Udupi for couples, families and small groups. Share your dates and guest count to confirm availability, occupancy and access notes. Pair your stay with Ocean Café on Mattu Beach, candlelight dinners or a beach villa when you want a larger private home.",
+      },
+      {
+        heading: "Beach Stay or Beach Villa?",
+        body: "Choose Beach Stays for coastal getaways like Velvet Tides. Choose Beach Villas when you want a full private beachfront villa at Hoode, Uchila, Kapu, Mattu or Malpe. REUNION helps match the right property for your group.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is included in Beach Stays?",
+        a: "Beach Stays currently feature Velvet Tides in Udupi. Amenities and occupancy are confirmed when you enquire.",
+      },
+      {
+        q: "How do I book Velvet Tides?",
+        a: "Use the enquiry form, call +91 99802 08289, or message REUNION on WhatsApp with your dates.",
+      },
+    ],
+    links: [
+      { label: "Velvet Tides", href: "/properties/reunion-velvet-tides" },
+      { label: "beach villas in Udupi", href: "/properties/category/beach-villas" },
+      { label: "Ocean Café", href: "/dining" },
+    ],
+  },
   "/properties/category/city-stays": {
     title: "Homestays in Udupi near Krishna Matha | REUNION",
     description:

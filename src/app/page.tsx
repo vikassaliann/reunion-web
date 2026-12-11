@@ -99,6 +99,7 @@ const CAROUSEL_ORDER = [
   "ocean-givaah",
   "ocean-royal",
   "reunion-serene",
+  "reunion-velvet-tides",
   "krshna",
   "de-homes",
   "d-square",

@@ -19,6 +19,7 @@
     "start": "next start",
     "lint": "eslint",
     "verify:seo": "node scripts/verify-seo-master.mjs",
+    "verify:sitemap": "node scripts/verify-sitemap.mjs",
     "crawl:smoke": "node scripts/crawl-smoke.mjs",
     "http:parallel-smoke": "node scripts/parallel-http-smoke.mjs",
     "http:server-error-smoke": "bash scripts/server-error-smoke.sh",

@@ -29,6 +29,12 @@ export const ON_PAGE_OVERRIDES: Record<
     description:
       "Beach stays in Udupi, steps from the sand: private beachfront villas with sea-facing balconies for couples, families and groups. Enquire with REUNION.",
   },
+  "/properties/category/beach-stays": {
+    title: "Beach Stays in Udupi | Velvet Tides | REUNION",
+    h1: "Beach Stays in Udupi",
+    description:
+      "Beach stays in Udupi by REUNION — Velvet Tides and coastal getaways for couples and families. Enquire to book your dates.",
+  },
   "/properties/category/city-stays": {
     title: "Homestays in Udupi near Krishna Matha | REUNION",
     h1: "Homestays & City Villas in Udupi",

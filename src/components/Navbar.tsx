@@ -28,6 +28,7 @@ const NAV_ITEMS: NavItemData[] = [
     href: "/properties",
     dropdown: [
       { label: "Beach Villas", desc: "", href: "/properties/category/beach-villas" },
+      { label: "Beach Stays", desc: "", href: "/properties/category/beach-stays" },
       { label: "City Stays", desc: "", href: "/properties/category/city-stays" },
       { label: "Hotel Stays", desc: "", href: "/properties/category/hotel-stays" },
       { label: "Shivamogga Stays", desc: "", href: "/properties/category/shivamogga-stays" },

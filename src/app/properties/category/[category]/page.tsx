@@ -17,6 +17,7 @@ const BASE_URL = "https://www.reunionglobal.in";
 
 const CATEGORY_OG_IMAGE: Record<string, string> = {
   "beach-villas": "/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp",
+  "beach-stays": "/properties/velvet/reunion-velvet-tides-udupi.webp",
   "city-stays": "/properties/krshna/reunion-krshna-manipal-udupi.webp",
   "hotel-stays": "/properties/de-homes/reunion-de-homes-udupi.webp",
   "shivamogga-stays": "/properties/reunion-serene/reunion-serene-shivamogga.webp",
@@ -36,6 +37,8 @@ function distanceForBeachVilla(prop: PropertyRow): string {
 const CATEGORY_INTRO: Record<string, string> = {
   "beach-villas":
     "REUNION's private beach villas in Udupi sit steps from Hoode, Uchila, Kapu, Mattu and Malpe beaches — an easy weekend trip from Bangalore.",
+  "beach-stays":
+    "REUNION beach stays in Udupi — coastal getaways by the Arabian Sea, starting with Velvet Tides for couples, families and small groups.",
   "city-stays":
     "REUNION's city villas in Udupi put you close to Sri Krishna Matha, Manipal and Udupi town — ideal for families, temple visits and longer stays.",
   "hotel-stays":
@@ -49,6 +52,11 @@ const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
     title: "Beach Stay in Udupi | Private Beach Villas | REUNION",
     description:
       "Beach stays in Udupi, steps from the sand: private beachfront villas at Mattu, Hoode, Kapu, Uchila and Malpe for families and groups. Enquire on WhatsApp.",
+  },
+  "beach-stays": {
+    title: "Beach Stays in Udupi | Velvet Tides | REUNION",
+    description:
+      "Beach stays in Udupi by REUNION — Velvet Tides and coastal getaways for couples and families. Enquire to book your dates.",
   },
   "city-stays": {
     title: "Homestays in Udupi near Krishna Matha | REUNION",
@@ -155,7 +163,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                   ? "/properties/de-homes/reunion-de-homes-udupi.webp"
                   : categoryId === "shivamogga-stays"
                     ? "/properties/reunion-serene/reunion-serene-shivamogga.webp"
-                    : "/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp"
+                    : categoryId === "beach-stays"
+                      ? "/properties/velvet/reunion-velvet-tides-udupi.webp"
+                      : "/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp"
             }
             className="w-full h-full object-cover brightness-[0.62] grayscale-[5%]" 
             alt={keywordSeo?.imageAlt ?? categoryInfo.label}

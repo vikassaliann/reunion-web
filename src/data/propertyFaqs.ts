@@ -113,8 +113,8 @@ export const PROPERTY_FAQS: Record<string, FAQ[]> = {
   { q: "How do I book Reunion Serene?", a: "Send your dates and group size through the enquiry form, call +91 99802 08289, or message REUNION on WhatsApp. The Udupi team confirms availability and price." },
   ],
   "reunion-velvet-tides": [
-  { q: "Is Reunion Velvet Tides open for booking?", a: "Contact REUNION to confirm current availability. Full property details will be published after Fact Register confirmation." },
-  { q: "Where is Reunion Velvet Tides?", a: "Exact address is pending confirmation. Ask the REUNION reservations team when you enquire." },
-  { q: "How do I enquire about Reunion Velvet Tides?", a: "Use the enquiry form on this page, call +91 99802 08289, or message REUNION on WhatsApp." },
+  { q: "What is Velvet Tides?", a: "Velvet Tides is a REUNION beach stay in Udupi for couples, families and small groups." },
+  { q: "Where is Velvet Tides?", a: "Velvet Tides is near Padukere / Mattu in Udupi. Open the map pin on this site or ask REUNION for access notes when you enquire." },
+  { q: "How do I book Velvet Tides?", a: "Use the enquiry form on this page, call +91 99802 08289, or message REUNION on WhatsApp with your dates and guest count." },
   ],
 };

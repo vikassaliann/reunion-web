@@ -17,13 +17,14 @@ export const CATEGORY_MAP: Record<string, string[]> = {
   "regal-villa": ["city-stays"],
   "villa": ["city-stays"],
   "reunion-serene": ["shivamogga-stays"],
-  "reunion-velvet-tides": [],
+  "reunion-velvet-tides": ["beach-stays"],
   "ocean-cafe": [],
 };
 
 export const CATEGORIES = [
   { id: "all", label: "All Stays" },
   { id: "beach-villas", label: "Beach Villas" },
+  { id: "beach-stays", label: "Beach Stays" },
   { id: "city-stays", label: "City Stays" },
   { id: "hotel-stays", label: "Hotel Stays" },
   { id: "shivamogga-stays", label: "Shivamogga Stays" },

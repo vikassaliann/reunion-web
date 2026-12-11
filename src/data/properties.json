@@ -590,21 +590,25 @@
   },
   {
     "id": "reunion-velvet-tides",
-    "name": "Reunion Velvet Tides",
-    "location": "Udupi, Karnataka (exact location pending confirmation)",
-    "description": "Reunion Velvet Tides is a REUNION stay listed for enquiry. Exact address, occupancy, amenities and photos will be published once confirmed in the Fact Register. Contact REUNION to check current availability and booking status — do not treat this page as a confirmed inventory listing until facts are verified.",
+    "name": "Velvet Tides",
+    "location": "Padukere / Mattu, Udupi",
+    "description": "Reunion Velvet Tides is a REUNION beach stay and venue near Padukere / Mattu in Udupi — a calm coastal getaway for couples, families and small groups. Enquire for current availability, occupancy and access notes. Photos show the property interiors and living spaces; full amenity confirmation is provided at booking.",
     "price": "Contact for pricing",
     "bedrooms": 0,
     "acreage": "N/A",
     "sqft": "N/A",
     "completion": "N/A",
     "amenities": [
-      "Details pending Fact Register confirmation",
-      "Enquire via WhatsApp or form for availability"
+      "Beach stay in Udupi",
+      "Coastal getaway for couples & families",
+      "Enquire for occupancy & layout",
+      "Free Wi-Fi (confirm on booking)",
+      "Parking (confirm on booking)"
     ],
-    "heroImage": "/reunion-src-logo.jpeg",
+    "heroImage": "/properties/velvet/reunion-velvet-tides-udupi.webp",
     "gallery": [
-      "/reunion-src-logo.jpeg"
+      "/properties/velvet/reunion-velvet-tides-udupi.webp",
+      "/properties/velvet/reunion-velvet-tides-photo-udupi-1.jpeg"
     ],
     "videoUrl": ""
   },

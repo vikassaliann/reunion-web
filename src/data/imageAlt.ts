@@ -48,6 +48,8 @@ const STATIC_ALT_BY_PATH: Record<string, string> = {
   "/properties/charm-villa/reunion-charm-villa-photo-udupi-8.webp": "Charm Villa, a 3BHK private villa in Udupi — photo 9",
   "/properties/charm-villa/reunion-charm-villa-photo-udupi-9.webp": "Charm Villa, a 3BHK private villa in Udupi — photo 10",
   "/properties/charm-villa/reunion-charm-villa-udupi.webp": "Charm Villa, a 3BHK private villa in Udupi — photo 1",
+  "/properties/velvet/reunion-velvet-tides-udupi.webp": "Velvet Tides beach stay by REUNION in Udupi",
+  "/properties/velvet/reunion-velvet-tides-photo-udupi-1.jpeg": "Velvet Tides interior — REUNION beach stay, Udupi",
   "/properties/const/nemmadi-constructions-project-udupi-1.webp": "Residential Construction – Reunion, Udupi",
   "/properties/const/nemmadi-constructions-project-udupi-2.webp": "Commercial Construction – Reunion, Udupi",
   "/properties/const/nemmadi-constructions-project-udupi-3.webp": "Interior design and finishing — Reunion Construction, Udupi",

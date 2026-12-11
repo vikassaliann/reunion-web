@@ -33,6 +33,7 @@ const PROPERTY_GEO: Record<string, { lat: number; lng: number }> = {
   "villa":          { lat: 13.3360, lng: 74.7460 },
   "ocean-cafe":     { lat: 13.2850, lng: 74.7150 },
   "reunion-serene":  { lat: 13.8619138, lng: 75.5884242 },
+  "reunion-velvet-tides": { lat: 13.2850, lng: 74.7150 },
 };
 
 const MAP_LINKS: Record<string, string> = {
@@ -51,6 +52,7 @@ const MAP_LINKS: Record<string, string> = {
   "ocean-royal": "https://maps.app.goo.gl/R4LzcKq8bcPPS3ub6",
   "ocean-waves": "https://maps.app.goo.gl/DHikkppGEugCp3V19",
   "reunion-serene": "https://www.google.com/maps/place/Reunion+Serene+Villa/@13.8619138,75.5884242,17z",
+  "reunion-velvet-tides": "https://share.google/KU3UFJBkIVWZO4XJD",
   "villa": "https://maps.app.goo.gl/SJaK4GjhNkq9FKA29",
   // Not in the new list — keep existing
   "de-homes": "https://share.google/AXOZTWONFB5kLZE0o",
@@ -188,7 +190,7 @@ function getPropertySchema(property: typeof properties[0]) {
     };
   }
 
-  // Velvet Tides: Fact Register incomplete — name + description only (no invented geo/occupancy)
+  // Velvet Tides: LodgingBusiness with Google Maps place link (occupancy still enquire-on-booking)
   if (property.id === "reunion-velvet-tides") {
     return {
       "@context": "https://schema.org",
@@ -199,6 +201,7 @@ function getPropertySchema(property: typeof properties[0]) {
       url: `${BASE_URL}/properties/reunion-velvet-tides`,
       telephone: "+91-99802-08289",
       image: allImages,
+      hasMap: "https://share.google/KU3UFJBkIVWZO4XJD",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Udupi",

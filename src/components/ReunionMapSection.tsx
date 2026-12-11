@@ -28,9 +28,10 @@ const MAP_LOCATIONS: MapLoc[] = [
   { name: "De Homes", x: 158, y: 145, link: "https://share.google/AXOZTWONFB5kLZE0o", desc: "Bespoke Townhouse, Chitpady", image: "/properties/popular/reunion-de-homes-category-udupi.webp" },
   { name: "Regal Villa", x: 164, y: 152, link: "https://maps.app.goo.gl/P3NuZSXE29bcFPT19", desc: "Majestic Residency, Chitpady", image: "/properties/regal-villa/reunion-regal-villa-udupi.webp" },
   { name: "Reunion Villa", x: 152, y: 155, link: "https://maps.app.goo.gl/SJaK4GjhNkq9FKA29", desc: "Classic Private Villa, Chitpady", image: "/properties/villa/reunion-villa-udupi.webp" },
-  // Mattu Beach
+  // Mattu Beach / Padukere
   { name: "Ocean Waves", x: 98, y: 175, link: "https://maps.app.goo.gl/DHikkppGEugCp3V19", desc: "Beachside Sanctuary, Mattu", image: "/properties/ocean-waves/reunion-ocean-waves-mattu-beach-udupi.webp" },
   { name: "Ocean Hridayam", x: 104, y: 185, link: "https://maps.app.goo.gl/18cbsHn53VKXr5oa9", desc: "Tranquil Garden Villa, Mattu", image: "/properties/ocean-hridayam/reunion-ocean-hridayam-mattu-beach-udupi.webp" },
+  { name: "Velvet Tides", x: 110, y: 198, link: "https://share.google/KU3UFJBkIVWZO4XJD", desc: "Beach Stay & Venue, Padukere / Mattu", image: "/properties/velvet/reunion-velvet-tides-udupi.webp" },
   { name: "Reunion Ocean Café", x: 96, y: 192, link: "https://maps.app.goo.gl/r4RPLhfcNUP4ECd18", desc: "Beachside Cafe, Mattu Beach", image: "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp" },
   // South coast — Kapu / Bada
   { name: "Ocean Daaffy", x: 100, y: 225, link: "https://maps.app.goo.gl/RN5CDoGUvA2sbm7j7", desc: "Charming Coastal Villa, Bada", image: "/properties/ocean-daaffy/reunion-ocean-daaffy-uchila-udupi.webp" },
