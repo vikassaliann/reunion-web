@@ -6,6 +6,7 @@ export type EventsGallerySlide = {
   image: string;
   title: string;
   caption: string;
+  alt?: string;
 };
 
 interface EventsGalleryCarouselProps {
@@ -66,7 +67,7 @@ export default function EventsGalleryCarousel({
           >
             <img
               src={slides[prevIdx].image}
-              alt={slides[prevIdx].title}
+              alt={slides[prevIdx].alt || slides[prevIdx].title}
               className="w-full h-full object-cover grayscale-[25%]"
             />
           </button>
@@ -75,7 +76,7 @@ export default function EventsGalleryCarousel({
             <img
               key={current.image}
               src={current.image}
-              alt={current.title}
+              alt={current.alt || current.title}
               className="w-full h-full object-cover transition-opacity duration-700"
             />
           </div>
@@ -87,7 +88,7 @@ export default function EventsGalleryCarousel({
           >
             <img
               src={slides[nextIdx].image}
-              alt={slides[nextIdx].title}
+              alt={slides[nextIdx].alt || slides[nextIdx].title}
               className="w-full h-full object-cover grayscale-[25%]"
             />
           </button>

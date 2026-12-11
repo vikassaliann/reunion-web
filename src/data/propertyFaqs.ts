@@ -112,4 +112,9 @@ export const PROPERTY_FAQS: Record<string, FAQ[]> = {
   { q: "Does Reunion Serene have a kitchen?", a: "Yes. Reunion Serene has a full kitchen for guests, plus a year-round private pool, garden, terrace, Wi-Fi, parking and a washing machine." },
   { q: "How do I book Reunion Serene?", a: "Send your dates and group size through the enquiry form, call +91 99802 08289, or message REUNION on WhatsApp. The Udupi team confirms availability and price." },
   ],
+  "reunion-velvet-tides": [
+  { q: "Is Reunion Velvet Tides open for booking?", a: "Contact REUNION to confirm current availability. Full property details will be published after Fact Register confirmation." },
+  { q: "Where is Reunion Velvet Tides?", a: "Exact address is pending confirmation. Ask the REUNION reservations team when you enquire." },
+  { q: "How do I enquire about Reunion Velvet Tides?", a: "Use the enquiry form on this page, call +91 99802 08289, or message REUNION on WhatsApp." },
+  ],
 };

@@ -2,13 +2,17 @@ import Image from "next/image";
 
 interface LogoProps {
   className?: string;
+  alt?: string;
 }
 
-export default function Logo({ className = "h-12 w-12" }: LogoProps) {
+export default function Logo({
+  className = "h-12 w-12",
+  alt = "Reunion Global Logo",
+}: LogoProps) {
   return (
     <Image
       src="/logoo.png"
-      alt="Reunion Global Logo"
+      alt={alt}
       width={120}
       height={120}
       className={className}

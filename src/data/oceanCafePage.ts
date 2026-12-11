@@ -6,10 +6,13 @@ export const OCEAN_CAFE_OVERVIEW_LEAD =
 export const OCEAN_CAFE_TAGLINE = "Where the Ocean Meets Every Sip & Bite";
 
 export const OCEAN_CAFE_INTRO =
-  "Located right by Mattu Beach in Udupi, Reunion Ocean Cafe is a highly-rated beachside sanctuary celebrated for its stunning sunset views, cozy fireplace setup, and budget-friendly menu. Enjoy continental and Chinese delicacies, fresh seafood, specialty coffee, and refreshing mocktails—perfect for romantic candlelight dinners and group gatherings.";
+  "Located on Mattu Beach in Udupi, Reunion Ocean Café serves continental and Chinese dishes, fresh seafood, specialty coffee and mocktails. The beachfront setting has sunset views and a fireplace lounge — suited to candlelight dinners and group gatherings.";
 
 export const OCEAN_CAFE_META =
   "Mattu Beach, Kapu Road | Mon - Sun: 9:30 AM – 10:00 PM | Curated Music & Fireplace";
+
+/** Full café menu PDF */
+export const OCEAN_CAFE_MENU_PDF = "/properties/ocean-cafe/menu_oceancafe.pdf";
 
 /** Portrait 9:16 source (719×1280) — serve as-is, no re-encode */
 export const OCEAN_CAFE_VIDEO = "/properties/ocean-cafe/oceancafe.mp4";

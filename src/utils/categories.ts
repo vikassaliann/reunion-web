@@ -17,6 +17,7 @@ export const CATEGORY_MAP: Record<string, string[]> = {
   "regal-villa": ["city-stays"],
   "villa": ["city-stays"],
   "reunion-serene": ["shivamogga-stays"],
+  "reunion-velvet-tides": [],
   "ocean-cafe": [],
 };
 

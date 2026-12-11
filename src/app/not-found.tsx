@@ -2,6 +2,10 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+/** Unknown URLs must return 404 from static shell — never Worker 503. */
+export const dynamic = "force-static";
+export const revalidate = false;
+
 export const metadata = {
   title: 'Page Not Found',
   description: 'The page you are looking for does not exist. Explore our curated collection of luxury properties across Coastal Karnataka.',

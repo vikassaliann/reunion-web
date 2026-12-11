@@ -137,10 +137,11 @@ export default function CandlelightDinnerPage() {
             Candle Light Dinner in Udupi · REUNION
           </p>
           <h1 className="font-cormorant italic text-3xl sm:text-5xl md:text-6xl font-light text-white leading-[1.08] max-w-3xl">
-            Private Candle Light Dinner on Mattu Beach, Udupi
+            {seo?.h1 ?? "Candle Light Dinner in Udupi on Mattu Beach"}
           </h1>
           <p className="mt-5 max-w-lg font-futura text-sm text-white/55 font-light leading-relaxed tracking-wide">
-            Plan a private candle light dinner in Udupi, right on the sand at Mattu Beach — a romantic setup for proposals, anniversaries and special nights.
+            {seo?.lead ??
+              "Plan a private candle light dinner in Udupi, right on the sand at Mattu Beach — a romantic setup for proposals, anniversaries and special nights."}
           </p>
           <button
             type="button"

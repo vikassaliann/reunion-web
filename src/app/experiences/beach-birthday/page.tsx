@@ -193,7 +193,7 @@ export default function BirthdayPage() {
               Beachfront Ambience
             </p>
             <h2 className="font-cormorant italic text-3xl sm:text-4xl text-white font-light">
-              Party setups
+              Party Setups
             </h2>
           </div>
 
@@ -280,9 +280,9 @@ export default function BirthdayPage() {
 
       <section className="page-pad pb-16 sm:pb-24 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <p className="font-cinzel text-[9px] tracking-[0.4em] text-[#C9A84C] uppercase text-center md:text-left mb-8 pt-14 sm:pt-16">
-            What we include
-          </p>
+          <h2 className="font-cormorant italic text-3xl sm:text-4xl text-white font-light text-center md:text-left mb-8 pt-14 sm:pt-16">
+            Packages for Couples, Families &amp; Groups
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
             {NOTES.map((item) => (
               <div key={item.n} className="text-center md:text-left space-y-2 border-t border-white/10 pt-6 md:border-0 md:pt-0">
@@ -334,7 +334,7 @@ export default function BirthdayPage() {
 
       {seo?.faqs?.length ? (
         <div className="max-w-3xl mx-auto w-full px-5 md:px-10 pb-20">
-          <ExpandablePageFaq faqs={seo.faqs} showTopBorder />
+          <ExpandablePageFaq faqs={seo.faqs} title="Birthday FAQs" showTopBorder />
         </div>
       ) : null}
 

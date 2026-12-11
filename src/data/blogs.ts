@@ -30,6 +30,10 @@ export type BlogPost = {
   category: string;
   readTime: string;
   date: string;
+  /** ISO 8601 — Article schema datePublished */
+  publishedAt?: string;
+  /** ISO 8601 — Article schema dateModified */
+  updatedAt?: string;
   author?: string;
   coverImage: string;
   content: {
@@ -58,7 +62,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "top-10-beaches-to-visit-in-udupi",
     title: "Top 10 Beaches to Visit in Udupi",
-    metaTitle: "Top 10 Beaches in Udupi: A Local's Guide | REUNION",
+    metaTitle: "Top 10 Beaches in Udupi, from Malpe to Mattu | REUNION",
+    publishedAt: "2025-10-01",
     excerpt:
       "Malpe, Kapu, Mattu, Hoode, Uchila and more — a local guide to Udupi's 10 best beaches, with how to reach each one and where to stay nearby.",
     category: "Travel Guide",
@@ -234,7 +239,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "tourist-places-in-udupi",
-    title: "Tourist Places in Udupi",
+    title: "Tourist Places in Udupi: Best Places to Visit",
     metaTitle: "Tourist Places in Udupi: Best Places to Visit | REUNION",
     excerpt:
       "Temples, beaches and day trips — the best tourist places in Udupi, Malpe, Kapu, Kundapura and Karkala, with map links and where to stay.",
@@ -247,6 +252,10 @@ export const BLOG_POSTS: BlogPost[] = [
       intro:
         "These are the best tourist places in Udupi — temples, beaches and day trips we share with every REUNION guest. Whether you are searching for places to visit in Udupi over a weekend from Bangalore or a slower temple-and-beach holiday, use the routes below with map links, typical timings, and where to stay nearby with REUNION. Peak season is October–March; allow extra time in monsoon for rough seas and ferry pauses to St. Mary’s Island.",
       sections: [
+        {
+          heading: "Best Time to Visit Udupi",
+          body: "October to March is the most comfortable window for temples, beaches and coastal drives around Udupi. Monsoon brings lush scenery but rougher seas — St. Mary's Island ferries and some lighthouse climbs may pause. Weekends and holidays fill faster at beach cafés and villas; book REUNION stays and dining ahead when you travel in peak season.",
+        },
         {
           heading: "Places to visit in Udupi — how to use this guide",
           body: "Start with Sri Krishna Matha in the morning, then pick one coastal route per day so you are not driving both north and south. For beaches in Udupi detail — how to reach, safety and Stay nearby villas — read our Top 10 Beaches guide. For a timed plan, use the 2-Day Udupi Itinerary. Entry fees and lighthouse climb hours change seasonally; confirm locally. Temple dress codes apply at Sri Krishna Matha and nearby shrines. Families with elders should prefer shorter Malpe and Kapu loops; groups who want pool time should base at Ocean Givaah near Uchila while sightseeing Kapu and Padubidri.",
@@ -446,13 +455,13 @@ export const BLOG_POSTS: BlogPost[] = [
         },
 ],
       closing:
-        "Peak season is October–March for clearer drives and calmer seas. Base at a Reunion stay and pick one route per day. The same places appear under Nearby Tourist Places on every property page.",
+        "Peak season is October–March for clearer drives and calmer seas. Base at a Reunion stay and pick one route per day. Each REUNION villa page lists nearby places for that location.",
     },
   },
   {
     slug: "mattu-beach-udupi",
-    title: "Mattu Beach, Udupi",
-    metaTitle: "Mattu Beach, Udupi: Complete Guide | REUNION",
+    title: "Mattu Beach, Udupi: A Local's Guide",
+    metaTitle: "Mattu Beach, Udupi: How to Reach, Timings & Stays | REUNION",
     excerpt:
       "Everything about Mattu Beach, Udupi — how to reach, best time, what to do, where to eat and beachfront stays right on the sand.",
     category: "Travel Guide",
@@ -613,7 +622,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "best-restaurants-in-udupi",
     title: "Best Restaurants & Cafés in Udupi",
-    metaTitle: "Best Restaurants & Cafés in Udupi | REUNION",
+    metaTitle: "Best Restaurants in Udupi & Cafés: A Local's List | REUNION",
     excerpt:
       "A local's list of the best restaurants and cafés in Udupi — Udupi classics, seafood, beach cafés and sunset dining spots.",
     category: "Food",
@@ -662,8 +671,8 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "malpe-beach-udupi",
-    title: "Malpe Beach, Udupi",
-    metaTitle: "Malpe Beach, Udupi: Guide & Where to Stay | REUNION",
+    title: "Malpe Beach, Udupi: A Local's Guide",
+    metaTitle: "Malpe Beach, Udupi: How to Reach, Timings & Stays | REUNION",
     excerpt:
       "Malpe Beach, Udupi — harbour, Sea Walk, St. Mary's Island boats and the best stays nearby, including Ocean Bliss.",
     category: "Travel Guide",
@@ -698,7 +707,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "hoode-uchila-beaches-udupi",
     title: "Hoode Beach & Uchila Beach, Udupi",
-    metaTitle: "Hoode Beach & Uchila Beach Udupi Guide | REUNION",
+    metaTitle: "Hoode Beach & Uchila Beach, Udupi: Local Guide | REUNION",
     excerpt:
       "A local guide to Hoode Beach and Uchila Beach in Udupi — how to reach, what to expect, and REUNION villas with beach access nearby.",
     category: "Travel Guide",
@@ -748,6 +757,59 @@ export const BLOG_POSTS: BlogPost[] = [
 ],
       closing:
         "For a full coastline list including Padubidri, Delta and Maravanthe, read Top 10 Beaches to Visit in Udupi — then book the REUNION villa closest to the sand you want.",
+    },
+  },
+  {
+    slug: "kapu-beach-udupi",
+    title: "Kapu Beach & Lighthouse, Udupi: A Local's Guide",
+    metaTitle: "Kapu Beach & Lighthouse, Udupi: Local Guide | REUNION",
+    excerpt:
+      "Kapu Beach and its lighthouse near Udupi — why visit, how to reach, sunset walks, when to go and where to stay at Ocean Royal.",
+    category: "Travel Guide",
+    readTime: "8 min read",
+    author: "REUNION Team, Udupi",
+    date: "December 2026",
+    coverImage: beach("kapu"),
+    content: {
+      intro:
+        "Kapu Beach (Kaup) is one of the most photographed shores on the Udupi–Mangaluru coast — wide sand, fishing boats and a historic lighthouse on the headland. This local guide covers why travellers visit Kapu, how to reach it from Udupi, what to expect at Kapu Lighthouse, the best time of year to come, and where to stay with REUNION at Ocean Royal steps from the beach.",
+      sections: [
+        {
+          id: "why-kapu",
+          heading: "Why Visit Kapu Beach",
+          image: beach("kapu"),
+          body: "Kapu Beach, Udupi rewards slow evenings: long shoreline walks, sunset colour on the Arabian Sea and the lighthouse silhouette on the rocky end of the beach. It is quieter than Malpe harbour but easier to reach than many northern Kundapura stretches — a favourite stop for photographers and families driving the NH66 coastal route. Pair a Kapu sunset with dinner or a heritage night nearby rather than rushing back to Udupi town.",
+        },
+        {
+          heading: "How to Reach Kapu Beach from Udupi",
+          body: "By road, Kapu sits south of Udupi on the coast highway toward Mangaluru — local cabs and self-drive are the usual options for out-of-town guests. From Udupi Railway Station or city villas, follow coastal signs toward Kaup / Kapu Beach. If you are staying at Ocean Royal, ask REUNION for the property pin before you drive. Mangalore airport guests typically route through NH66; allow buffer time for weekend traffic.",
+        },
+        {
+          id: "kapu-lighthouse",
+          heading: "Kapu Lighthouse",
+          image: beach("kapu"),
+          body: "The Kapu lighthouse overlooks the sea from a rocky promontory — the climb and visitor access depend on local rules and maintenance schedules. Opening days and climb timings change by season; confirm locally at the beach or with your REUNION host before you plan around the tower. Even when the tower is closed, the surrounding shoreline remains a strong sunset viewpoint.",
+        },
+        {
+          heading: "Best Time to Visit Kapu Beach",
+          body: "October to March brings clearer evening light and more comfortable beach time for Kapu Beach, Udupi. April and May are better for early morning or post-sunset visits. Monsoon clouds can be dramatic for photos, but surf is rougher and outdoor plans should stay flexible. Weekends fill parking near the lighthouse approach faster — arrive before golden hour if you want uninterrupted sand time.",
+        },
+        {
+          heading: "Where to Stay — Ocean Royal",
+          body: "Ocean Royal is REUNION's heritage beach house at Kapu, Udupi — a natural base for lighthouse sunsets and slow coastal mornings without a daily drive from town. Browse all beach villas in Udupi if your group needs more bedrooms on Mattu, Hoode or Malpe as well.",
+          stayNearby: [
+            { label: "Ocean Royal at Kapu Beach", href: "/properties/ocean-royal" },
+            { label: "Top 10 beaches in Udupi", href: "/blogs/top-10-beaches-to-visit-in-udupi" },
+            { label: "beach villas in Udupi", href: "/properties/category/beach-villas" },
+          ],
+        },
+        {
+          heading: "Kapu Beach FAQs",
+          body: "Is Kapu Beach good for swimming? Conditions vary by season and surf — ask REUNION for current advice before you enter the water. Can you visit the lighthouse every day? Access is not guaranteed daily; confirm locally rather than relying on outdated timings online. Where should I stay near Kapu? Ocean Royal is the closest REUNION stay; Uchila and Mattu villas work if you want pool time or Ocean Café evenings on the same trip.",
+        },
+      ],
+      closing:
+        "For the full Udupi coastline — Malpe, Mattu, Hoode and more — read our Top 10 beaches in Udupi guide, then enquire with REUNION for dates at Ocean Royal or other beach villas.",
     },
   },
 

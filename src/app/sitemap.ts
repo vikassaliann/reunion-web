@@ -56,6 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogUrls,
     page('/about', { changeFrequency: 'monthly', priority: 0.65 }),
     page('/contact', { changeFrequency: 'monthly', priority: 0.7 }),
+    page('/privacy-policy', { changeFrequency: 'yearly', priority: 0.3 }),
+    page('/terms-and-conditions', { changeFrequency: 'yearly', priority: 0.3 }),
     ...propertyUrls,
   ]
 }

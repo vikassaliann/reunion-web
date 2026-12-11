@@ -12,7 +12,26 @@ import { SHOW_KEYWORD_GUIDE_SECTIONS } from "@/data/siteFlags";
 import KeywordFaqJsonLd from "@/components/KeywordFaqJsonLd";
 import { getKeywordSeo } from "@/data/keywordGuide";
 import { heroImageAlt } from "@/data/imageAlt";
+import { BEACH_GROUPS, PROPERTY_GUESTS } from "@/data/propertyGuests";
 const BASE_URL = "https://www.reunionglobal.in";
+
+const CATEGORY_OG_IMAGE: Record<string, string> = {
+  "beach-villas": "/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp",
+  "city-stays": "/properties/krshna/reunion-krshna-manipal-udupi.webp",
+  "hotel-stays": "/properties/de-homes/reunion-de-homes-udupi.webp",
+  "shivamogga-stays": "/properties/reunion-serene/reunion-serene-shivamogga.webp",
+};
+
+type PropertyRow = (typeof propertiesData)[number];
+
+function beachGroupForProperty(id: string) {
+  return BEACH_GROUPS.find((g) => g.propertyIds.includes(id));
+}
+
+function distanceForBeachVilla(prop: PropertyRow): string {
+  const group = beachGroupForProperty(prop.id);
+  return group?.walkNote ?? "Contact us";
+}
 
 const CATEGORY_INTRO: Record<string, string> = {
   "beach-villas":
@@ -27,9 +46,9 @@ const CATEGORY_INTRO: Record<string, string> = {
 
 const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
   "beach-villas": {
-    title: "Beach Stay in Udupi | Beachfront Villas | REUNION",
+    title: "Beach Stay in Udupi | Private Beach Villas | REUNION",
     description:
-      "Beach stays in Udupi, steps from the sand: private beachfront villas with sea-facing balconies for couples, families and groups. Enquire with REUNION.",
+      "Beach stays in Udupi, steps from the sand: private beachfront villas at Mattu, Hoode, Kapu, Uchila and Malpe for families and groups. Enquire on WhatsApp.",
   },
   "city-stays": {
     title: "Homestays in Udupi near Krishna Matha | REUNION",
@@ -37,14 +56,14 @@ const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
       "Homestays in Udupi with the privacy of a villa: furnished homes near Sri Krishna Matha with kitchens, AC bedrooms and parking. By REUNION.",
   },
   "hotel-stays": {
-    title: "REUNION | Hotel Stays — De Homes & D Square in Udupi",
+    title: "Hotels in Udupi | Boutique Suites & Resort Stays | REUNION",
     description:
-      "Hotel and boutique stays at REUNION — De Homes suites near Sri Krishna Temple, Udupi, and D Square hotel & resort in Koteshwara.",
+      "Hotels in Udupi with a personal touch: boutique suites near Sri Krishna Temple and a hotel and resort in Koteshwara. Book direct with REUNION.",
   },
   "shivamogga-stays": {
-    title: "REUNION | Shivamogga Stays — Serene Villa near Jog Falls",
+    title: "Shimoga Accommodation | Pool Villa near Jog Falls | REUNION",
     description:
-      "Reunion Serene — private pool villa stay near Shivamogga and Jog Falls, Karnataka. Malnad nature retreat for families and groups.",
+      "Shimoga accommodation in the calm of the Malnad: Reunion Serene, a private 4-bedroom pool villa for families and groups of up to 8 guests.",
   },
   all: {
     title: "REUNION | All Stays — Beach Villas & City Villas in Udupi",
@@ -68,6 +87,9 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const seo = keywordSeo
     ? { title: keywordSeo.title, description: keywordSeo.description }
     : fallback;
+  const ogImage =
+    CATEGORY_OG_IMAGE[category] ??
+    "/properties/ocean-elite/reunion-ocean-elite-hoode-beach-udupi.webp";
   return {
     title: { absolute: seo.title },
     description: seo.description,
@@ -78,13 +100,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
       url: `${BASE_URL}/properties/category/${category}`,
       siteName: 'REUNION',
       type: 'website',
-      images: [{ url: '/logoo.png', width: 1080, height: 1080, alt: `REUNION ${categoryLabel}` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `REUNION ${categoryLabel}` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.title,
       description: seo.description,
-      images: ['/logoo.png'],
+      images: [ogImage],
     },
   };
 }
@@ -161,11 +183,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </p>
           </div>
 
-          {/* Filter Bar */}
+          {/* Filter Bar — count as plain text (SW-09), not H2 */}
           <div className="flex flex-wrap justify-between items-end gap-3 border-b border-white/10 pb-4 mb-12 md:mb-16">
-             <h2 className="text-[#C9A84C] font-futura tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[10px] min-w-0 max-w-[70%] truncate sm:max-w-none sm:overflow-visible sm:whitespace-normal">
-               {categoryInfo.label} ({properties.length})
-             </h2>
+             <p className="text-[#C9A84C] font-futura tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[10px] min-w-0 max-w-[70%] truncate sm:max-w-none sm:overflow-visible sm:whitespace-normal m-0">
+               {properties.length} stays
+             </p>
              <FilterDropdown currentCategory={categoryId} />
           </div>
 
@@ -183,9 +205,151 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </div>
           )}
 
-          {/* Properties List - Alternating Layout */}
+          {categoryId === "beach-villas" && (
+            <div className="mb-14 md:mb-16 max-w-3xl mx-auto space-y-10">
+              <div>
+                <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-4 text-center">
+                  Which Beach Villa Suits You
+                </h2>
+                <div className="overflow-x-auto border border-white/10">
+                  <table className="w-full min-w-[560px] text-left font-futura text-xs sm:text-sm">
+                    <thead>
+                      <tr className="border-b border-white/10 text-[#C9A84C] uppercase tracking-[0.15em] text-[10px]">
+                        <th className="px-3 py-3 font-medium">Villa</th>
+                        <th className="px-3 py-3 font-medium">Beach</th>
+                        <th className="px-3 py-3 font-medium">Distance</th>
+                        <th className="px-3 py-3 font-medium">Bedrooms</th>
+                        <th className="px-3 py-3 font-medium">Max guests</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-white/60 font-light">
+                      {properties.map((prop) => {
+                        const beach = beachGroupForProperty(prop.id);
+                        return (
+                          <tr key={prop.id} className="border-b border-white/5 last:border-0">
+                            <td className="px-3 py-3">
+                              <Link href={`/properties/${prop.id}`} className="text-[#C9A84C] hover:underline">
+                                {prop.name}
+                              </Link>
+                            </td>
+                            <td className="px-3 py-3">{beach?.beach ?? prop.location.split(",")[0].trim()}</td>
+                            <td className="px-3 py-3">{distanceForBeachVilla(prop)}</td>
+                            <td className="px-3 py-3">{prop.bedrooms > 0 ? prop.bedrooms : "Contact us"}</td>
+                            <td className="px-3 py-3">{PROPERTY_GUESTS[prop.id] ?? "Contact us"}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div className="text-center">
+                <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-4">
+                  Udupi&apos;s Beaches at a Glance
+                </h2>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  <Link href="/blogs/mattu-beach-udupi" className="text-[#C9A84C] hover:underline">
+                    Mattu Beach guide
+                  </Link>
+                  {" · "}
+                  <Link href="/blogs/malpe-beach-udupi" className="text-[#C9A84C] hover:underline">
+                    Malpe Beach guide
+                  </Link>
+                  {" · "}
+                  <Link href="/blogs/hoode-uchila-beaches-udupi" className="text-[#C9A84C] hover:underline">
+                    Hoode &amp; Uchila beaches
+                  </Link>
+                  {" · "}
+                  <Link href="/blogs/top-10-beaches-to-visit-in-udupi" className="text-[#C9A84C] hover:underline">
+                    Top beaches in Udupi
+                  </Link>
+                  {" · "}
+                  <Link href="/blogs/kapu-beach-udupi" className="text-[#C9A84C] hover:underline">
+                    Kapu Beach &amp; Lighthouse
+                  </Link>
+                </p>
+              </div>
+            </div>
+          )}
+
+          {categoryId === "hotel-stays" && (
+            <div className="mb-14 md:mb-16 max-w-2xl mx-auto space-y-10 text-center">
+              <div>
+                <h3 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-3">
+                  De Homes
+                </h3>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  Boutique{" "}
+                  <Link href="/properties/de-homes" className="text-[#C9A84C] hover:underline">
+                    suites near Sri Krishna Temple, Udupi
+                  </Link>
+                  — ideal for pilgrims and city weekends.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-3">
+                  D Square
+                </h3>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  <Link href="/properties/d-square" className="text-[#C9A84C] hover:underline">
+                    Hotel &amp; resort in Koteshwara
+                  </Link>
+                  {" "}on the Udupi–Kundapura coastal belt.
+                </p>
+              </div>
+              <div>
+                <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-3">
+                  Hotel or Villa?
+                </h2>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  Pick De Homes or D Square for hotel-style rooms; browse{" "}
+                  <Link href="/properties/category/beach-villas" className="text-[#C9A84C] hover:underline">
+                    beach villas
+                  </Link>
+                  {" "}or{" "}
+                  <Link href="/properties/category/city-stays" className="text-[#C9A84C] hover:underline">
+                    city villas
+                  </Link>
+                  {" "}when you want a full home.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {categoryId === "shivamogga-stays" && (
+            <div className="mb-14 md:mb-16 max-w-2xl mx-auto space-y-8 text-center">
+              <div>
+                <h3 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-3">
+                  Reunion Serene
+                </h3>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  A private{" "}
+                  <Link href="/properties/reunion-serene" className="text-[#C9A84C] hover:underline">
+                    pool villa near Shivamogga
+                  </Link>
+                  {" "}with four bedrooms, garden and terrace — Malnad stays for families and groups.
+                </p>
+              </div>
+              <div>
+                <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-3">
+                  Places to Visit near Shivamogga
+                </h2>
+                <p className="font-futura text-sm text-white/55 font-light tracking-wide leading-relaxed">
+                  Many guests day-trip to Jog Falls, Agumbe rainforest viewpoints and Shivamogga town. Ask REUNION for
+                  driving tips when you book Reunion Serene.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Properties List - Alternating Layout; names as H3 (SW-09) */}
           {properties.length > 0 ? (
             <div className="space-y-24 md:space-y-32">
+              {categoryId === "beach-villas" ? (
+                <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] text-center">
+                  Beachfront Villas at Mattu, Hoode, Kapu &amp; Malpe
+                </h2>
+              ) : null}
               {properties.map((prop, index) => {
                 const isImageLeft = index % 2 === 0;
 
@@ -196,13 +360,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                       <span className="font-futura text-[10px] tracking-[0.4em] text-[#C9A84C] uppercase block">
                         {prop.location}
                       </span>
-                      <h2 className="font-futura text-3xl sm:text-4xl text-white font-light uppercase tracking-wider leading-tight">
+                      <h3 className="font-futura text-3xl sm:text-4xl text-white font-light uppercase tracking-wider leading-tight">
                         {prop.name.toUpperCase().startsWith("REUNION ") ? (
                           <>Reunion<br />{prop.name.substring(8)}</>
                         ) : (
                           <>Reunion<br />{prop.name}</>
                         )}
-                      </h2>
+                      </h3>
                       <p className="text-white/40 text-sm leading-relaxed font-futura font-light tracking-wide max-w-md">
                         {prop.description.length > 180 ? `${prop.description.substring(0, 180)}...` : prop.description}
                       </p>
@@ -223,6 +387,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                         <img
                           src={prop.heroImage}
                           alt={heroImageAlt(prop.heroImage, prop.name, prop.location)}
+                          width={1200}
+                          height={900}
                           loading={index < 2 ? "eager" : "lazy"}
                           className="w-full h-full object-cover transition-transform duration-700"
                         />

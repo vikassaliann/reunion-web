@@ -29,7 +29,6 @@ const eventVenueSchema = {
   url: `${BASE_URL}/events`,
   telephone: REUNION_PHONE_TEL,
   email: REUNION_CONTACT_EMAIL,
-  maximumAttendeeCapacity: 150,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Udupi",
@@ -91,13 +90,20 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/events`,
     siteName: "REUNION",
     type: "website",
-    images: [{ url: "/logoo.png", width: 1080, height: 1080, alt: "REUNION Events & Weddings" }],
+    images: [
+      {
+        url: "/properties/ocean-royal/reunion-ocean-royal-kapu-udupi.webp",
+        width: 1200,
+        height: 630,
+        alt: "REUNION beach weddings and events in Udupi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/logoo.png"],
+    images: ["/properties/ocean-royal/reunion-ocean-royal-kapu-udupi.webp"],
   },
 };
 
@@ -158,33 +164,54 @@ export default function EventsPage() {
 
           <div
             id="private-beach-venue"
-            className="text-center max-w-2xl mx-auto mb-16 md:mb-20 space-y-5 scroll-mt-28"
+            className="max-w-2xl mx-auto mb-16 md:mb-20 space-y-14 scroll-mt-28 text-center"
           >
-            <h2 className="font-futura text-[11px] tracking-[0.35em] text-[#C9A84C] uppercase">
-              Plan Your Event
-            </h2>
-            <p className="font-futura text-sm text-white/50 font-light tracking-wide">
-              Beach weddings and private celebrations on the coast — book a{" "}
-              <Link href="/events#private-beach-venue" className="text-[#C9A84C] hover:underline">
-                private beach venue in Udupi
-              </Link>{" "}
-              or{" "}
-              <Link href="/contact" className="text-[#C9A84C] hover:underline">
-                enquire with REUNION
-              </Link>
-              .
-            </p>
-            <h2 className="font-futura text-2xl md:text-3xl text-white font-light uppercase tracking-[0.12em]">
-              Gutthu Weddings Planner
-              <br className="hidden sm:block" />
-              <span className="sm:ml-2">and Events Management</span>
-            </h2>
-            <p className="font-futura text-sm text-white/50 leading-[2] font-light tracking-wide">
-              Gutthu Weddings Planner and Events Management — partnered with Reunion for
-              beach weddings, haldi and mehendi on the sand, reception dinners, and private corporate
-              gatherings along Coastal Karnataka. Guest rooms and villas nearby keep families together
-              from rehearsal to farewell.
-            </p>
+            <div className="space-y-5">
+              <h2 className="font-futura text-xl md:text-2xl text-white font-light uppercase tracking-[0.14em]">
+                The Beach Venue
+              </h2>
+              <p className="font-futura text-sm text-white/50 font-light tracking-wide leading-relaxed">
+                REUNION coordinates beach weddings and private events on the Udupi coast — sand,
+                sea breeze and space for haldi, mehendi and reception dinners when you book a{" "}
+                <Link href="/events#private-beach-venue" className="text-[#C9A84C] hover:underline">
+                  private beach venue in Udupi
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="space-y-5">
+              <h2 className="font-futura text-xl md:text-2xl text-white font-light uppercase tracking-[0.14em]">
+                Gutthu Weddings Planner
+              </h2>
+              <p className="font-futura text-sm text-white/50 leading-[2] font-light tracking-wide">
+                Gutthu Weddings Planner and Events Management partners with REUNION for ceremonies,
+                décor and day-of coordination along Coastal Karnataka — from intimate gatherings to
+                full wedding weekends.
+              </p>
+            </div>
+            <div className="space-y-5">
+              <h2 className="font-futura text-xl md:text-2xl text-white font-light uppercase tracking-[0.14em]">
+                Private Celebrations
+              </h2>
+              <p className="font-futura text-sm text-white/50 leading-[2] font-light tracking-wide">
+                Corporate offsites, milestone celebrations and family reunions can use the same
+                coastal venue footprint — planner support keeps logistics clear while you host on the
+                shore.
+              </p>
+            </div>
+            <div className="space-y-5">
+              <h2 className="font-futura text-xl md:text-2xl text-white font-light uppercase tracking-[0.14em]">
+                Stays for Guests
+              </h2>
+              <p className="font-futura text-sm text-white/50 leading-[2] font-light tracking-wide">
+                REUNION beach and city villas across Mattu, Hoode, Kapu, Malpe and Udupi town keep
+                wedding parties close —{" "}
+                <Link href="/properties" className="text-[#C9A84C] hover:underline">
+                  browse stays for guests
+                </Link>
+                .
+              </p>
+            </div>
           </div>
 
           <div className="mb-20 md:mb-28">

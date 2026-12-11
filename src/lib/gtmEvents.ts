@@ -12,21 +12,41 @@ export function pushDataLayer(event: string, params?: Record<string, unknown>) {
   window.dataLayer.push({ event, ...params });
 }
 
-export function trackWhatsAppClick(context?: string) {
-  pushDataLayer("whatsapp_click", { link_context: context ?? "site" });
+export function pageLocation(): string {
+  if (typeof window === "undefined") return "";
+  return window.location.href;
 }
 
-export function trackPhoneClick(context?: string) {
-  pushDataLayer("phone_click", { link_context: context ?? "site" });
+export function trackWhatsAppClick(opts?: { page_location?: string; property?: string }) {
+  pushDataLayer("whatsapp_click", {
+    page_location: opts?.page_location ?? pageLocation(),
+    property: opts?.property ?? "",
+  });
 }
 
-export function trackEmailClick(context?: string) {
-  pushDataLayer("email_click", { link_context: context ?? "site" });
+export function trackPhoneClick(opts?: { page_location?: string }) {
+  pushDataLayer("phone_click", {
+    page_location: opts?.page_location ?? pageLocation(),
+  });
 }
 
-export function trackGenerateLead(fields?: Record<string, string>) {
+export function trackEmailClick(opts?: { page_location?: string }) {
+  pushDataLayer("email_click", {
+    page_location: opts?.page_location ?? pageLocation(),
+  });
+}
+
+export function trackGenerateLead(fields?: {
+  page_location?: string;
+  property?: string;
+  enquiry_type?: string;
+  referralSource?: string;
+}) {
   pushDataLayer("generate_lead", {
     form_name: "reunion_inquiry",
-    ...fields,
+    page_location: fields?.page_location ?? pageLocation(),
+    property: fields?.property ?? "",
+    enquiry_type: fields?.enquiry_type ?? "",
+    referralSource: fields?.referralSource ?? "",
   });
 }

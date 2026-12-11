@@ -10,7 +10,9 @@ import KeywordFaqJsonLd from "@/components/KeywordFaqJsonLd";
 import { getKeywordSeo } from "@/data/keywordGuide";
 import { BLOGS_UNDER_MAINTENANCE } from "@/data/siteFlags";
 import BlogMaintenance from "@/components/BlogMaintenance";
+import BlogStayBox, { blogSlugShowsStayBox } from "@/components/BlogStayBox";
 import type { Metadata } from "next";
+import { blogDateModifiedIso, blogDatePublishedIso } from "@/lib/blogArticleDates";
 
 const BASE_URL = "https://www.reunionglobal.in";
 
@@ -88,6 +90,8 @@ export default async function BlogPostPage({
       logo: { "@type": "ImageObject", url: `${BASE_URL}/logoo.png` },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE_URL}/blogs/${post.slug}` },
+    datePublished: blogDatePublishedIso(post),
+    dateModified: blogDateModifiedIso(post),
   };
 
   return (

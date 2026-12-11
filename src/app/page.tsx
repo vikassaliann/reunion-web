@@ -17,6 +17,7 @@ import ExpandablePageFaq from "@/components/ExpandablePageFaq";
 import KeywordSeoSections from "@/components/KeywordSeoSections";
 import DiwaliGreetingModal from "@/components/DiwaliGreetingModal";
 import SeoPageH1 from "@/components/SeoPageH1";
+import HeroBookingBar from "@/components/HeroBookingBar";
 import { DIWALI_GREETING_ENABLED, SHOW_KEYWORD_GUIDE_SECTIONS } from "@/data/siteFlags";
 import { altFor, heroImageAlt } from "@/data/imageAlt";
 import { experienceImage } from "@/lib/experienceAssets";
@@ -137,14 +138,33 @@ export default function Home() {
 
 
 
-  /* Scroll reveal */
+  /* Scroll reveal — also picks up late-mounted nodes (e.g. dynamic map) */
   useEffect(() => {
+    const seen = new WeakSet<Element>();
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("active"); obs.unobserve(e.target); } }),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("active");
+            obs.unobserve(e.target);
+          }
+        }),
       { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
-    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    const watch = () => {
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (seen.has(el) || el.classList.contains("active")) return;
+        seen.add(el);
+        obs.observe(el);
+      });
+    };
+    watch();
+    const mo = new MutationObserver(watch);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      obs.disconnect();
+      mo.disconnect();
+    };
   }, []);
 
   return (
@@ -156,7 +176,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════════════════
             HERO — Full-page sliding background
         ══════════════════════════════════════════════════════════ */}
-        <section className="relative w-full min-h-[100svh] flex items-end pb-0 overflow-hidden" id="hero">
+        <section className="relative w-full min-h-[100svh] flex items-end pb-0 overflow-visible" id="hero">
           {/* Slideshow */}
           <div className="absolute inset-0 w-full h-full z-0">
             {HERO_SLIDES.map((slide, idx) => (
@@ -181,11 +201,11 @@ export default function Home() {
             opacity={0.1}
           />
 
-          {/* Hero text — mobile: no CTAs, sit lower; desktop keeps buttons */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto page-pad pb-28 sm:pb-32 md:pb-36">
+          {/* Hero text — booking bar sits at bottom (desktop/tablet theme) */}
+          <div className="relative z-40 w-full max-w-7xl mx-auto page-pad pb-24 sm:pb-28 md:pb-16 lg:pb-14 overflow-visible">
             <div className="max-w-2xl space-y-3 sm:space-y-4">
               <SeoPageH1
-                seoHeading={homeSeo?.h1 ?? "Luxury Villas in Udupi"}
+                seoHeading={homeSeo?.h1 ?? "Luxury Stays in Udupi, by the Arabian Sea"}
                 visualClassName="font-futura font-light text-[2.5rem] sm:text-6xl md:text-7xl text-white leading-[1.05] tracking-wide uppercase drop-shadow-md"
               >
                 REUNION
@@ -193,25 +213,10 @@ export default function Home() {
               <p className="font-cormorant italic text-lg sm:text-2xl text-white/90 font-light tracking-wide leading-snug drop-shadow">
                 Creating Memories, One Reunion at a Time
               </p>
-
-              <div className="hidden md:flex pt-5 sm:pt-6 flex-wrap items-center gap-3 sm:gap-4">
-                <Link
-                  href="/properties"
-                  className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-[#C9A84C] bg-transparent backdrop-blur-md text-[#C9A84C] font-futura text-[10px] sm:text-[11px] tracking-[0.25em] uppercase hover:bg-[#C9A84C]/10 transition-all duration-500"
-                >
-                  EXPLORE STAYS
-                  <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/30 bg-white/5 backdrop-blur-md text-white font-futura text-[10px] sm:text-[11px] tracking-[0.25em] uppercase hover:border-[#C9A84C] hover:text-[#C9A84C] hover:bg-[#C9A84C]/10 transition-all duration-500"
-                >
-                  CONTACT
-                </Link>
-              </div>
             </div>
+
+            {/* Desktop / tablet — menus portal above the bar */}
+            <HeroBookingBar className="mt-8 md:mt-10" />
           </div>
 
         </section>
@@ -270,8 +275,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-
 
         {/* ══════════════════════════════════════════════════════════
             PROPERTY CAROUSEL — Elegant horizontal scroll
@@ -412,7 +415,7 @@ export default function Home() {
                     Reunion<br />Ocean Elite
                   </h3>
                   <p className="text-white/40 text-sm leading-relaxed font-futura font-light tracking-wide max-w-md">
-                    A charming 2-bedroom beachfront villa with direct beach access, a spacious lawn opening onto golden sands, and a private sea-view balcony for unforgettable sunsets.
+                    2BHK beachfront villa at Hoode — lawn, sea-view balcony, direct beach access.
                   </p>
                   <Link
                     href="/properties/ocean-elite"
@@ -452,7 +455,7 @@ export default function Home() {
                     Reunion<br />Ocean Manor
                   </h3>
                   <p className="text-white/40 text-sm leading-relaxed font-futura font-light tracking-wide max-w-md">
-                    A sea-and-river facing villa with panoramic balconies, scenic rock-bed beach access, and spacious living across multiple floors for the perfect family reunion.
+                    Sea-and-river villa at Hoode — panoramic balconies and group-friendly layouts.
                   </p>
                   <Link
                     href="/properties/ocean-manor"
@@ -474,7 +477,7 @@ export default function Home() {
                     Reunion<br />Ocean Givaah
                   </h3>
                   <p className="text-white/40 text-sm leading-relaxed font-futura font-light tracking-wide max-w-md">
-                    A luxurious 3BHK beachside retreat with a private pool, lush gardens, and a sun-drenched terrace overlooking the Arabian Sea — just 200 metres from the shore.
+                    3BHK pool villa near Uchila Beach — garden, terrace, and private pool.
                   </p>
                   <Link
                     href="/properties/ocean-givaah"
@@ -641,6 +644,103 @@ export default function Home() {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="relative bg-[#080808] py-16 sm:py-20 md:py-24 page-pad overflow-hidden border-y border-white/5"
+          id="stay-hubs"
+        >
+          <MandalaRing
+            className="pointer-events-none absolute -left-24 bottom-8 w-[280px] h-[280px] opacity-50"
+            opacity={0.06}
+          />
+          <div className="relative z-10 max-w-7xl mx-auto">
+            <div className="mb-10 sm:mb-14 md:mb-16 reveal text-center">
+              <span className="font-cinzel text-[9px] sm:text-[10px] tracking-[0.4em] text-[#C9A84C] uppercase block mb-3">
+                Explore Reunion
+              </span>
+              <p className="font-futura text-2xl sm:text-3xl text-white font-light uppercase tracking-[0.18em] leading-tight mb-3">
+                Ways to stay &amp; celebrate
+              </p>
+              <p className="font-futura text-white/45 text-sm leading-relaxed font-light tracking-wide max-w-md mx-auto">
+                Stays, dining and coastal celebrations across Udupi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-12 lg:gap-14">
+              {[
+                {
+                  eyebrow: "Beachfront",
+                  title: "Beach Villas in Udupi",
+                  body: "Private beachfront villas at Mattu, Hoode, Kapu, Uchila and Malpe.",
+                  href: "/properties/category/beach-villas",
+                  cta: "Beach stays in Udupi",
+                },
+                {
+                  eyebrow: "Temple town",
+                  title: "City Stays near Sri Krishna Matha",
+                  body: "Furnished homes and homestays for temple visits and longer city breaks.",
+                  href: "/properties/category/city-stays",
+                  cta: "City villas & homestays",
+                },
+                {
+                  eyebrow: "Dining",
+                  title: "Reunion Ocean Café on Mattu Beach",
+                  body: "Sunset dining, seafood and coffee on the sand at Mattu Beach.",
+                  href: "/dining",
+                  cta: "Beach café on Mattu",
+                },
+                {
+                  eyebrow: "Celebrations",
+                  title: "Beach Venue for Weddings & Celebrations",
+                  body: "Coastal weddings, birthdays and private events by the Arabian Sea.",
+                  href: "/events",
+                  cta: "Weddings & events",
+                  secondary: {
+                    href: "/experiences/candlelight-dinner",
+                    cta: "Candle light dinner",
+                  },
+                },
+              ].map((item) => (
+                <article
+                  key={item.title}
+                  className="reveal flex flex-col gap-4 sm:gap-5 text-center sm:text-left"
+                >
+                  <span className="font-futura text-[10px] tracking-[0.35em] text-[#C9A84C] uppercase">
+                    {item.eyebrow}
+                  </span>
+                  <h2 className="font-futura text-lg sm:text-xl md:text-2xl text-white font-light uppercase tracking-[0.12em] sm:tracking-[0.14em] leading-snug">
+                    {item.title}
+                  </h2>
+                  <p className="font-futura text-white/45 text-sm leading-relaxed font-light tracking-wide max-w-sm mx-auto sm:mx-0">
+                    {item.body}
+                  </p>
+                  <div className="mt-auto pt-1 flex flex-col sm:flex-row flex-wrap items-center sm:items-start justify-center sm:justify-start gap-3 sm:gap-5">
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-2 font-futura text-[11px] tracking-[0.25em] text-[#C9A84C] uppercase border-b border-[#C9A84C]/40 pb-1 hover:border-[#C9A84C] transition-all min-h-[44px] sm:min-h-0"
+                    >
+                      {item.cta}
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </Link>
+                    {"secondary" in item && item.secondary ? (
+                      <Link
+                        href={item.secondary.href}
+                        className="inline-flex items-center gap-2 font-futura text-[11px] tracking-[0.25em] text-white/45 uppercase border-b border-white/20 pb-1 hover:text-[#C9A84C] hover:border-[#C9A84C] transition-all min-h-[44px] sm:min-h-0"
+                      >
+                        {item.secondary.cta}
+                        <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                      </Link>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

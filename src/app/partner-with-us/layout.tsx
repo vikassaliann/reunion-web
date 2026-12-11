@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { PARTNER_FAQS } from "@/data/pageFaqs";
 import { buildFaqPageSchema } from "@/lib/faqSchema";
+import { getKeywordSeo } from "@/data/keywordGuide";
 
 const BASE_URL = "https://www.reunionglobal.in";
 
-const PAGE_TITLE = "Partner With REUNION | Villa Management, Udupi";
+const seo = getKeywordSeo("/partner-with-us");
+const PAGE_TITLE = seo?.title ?? "Hospitality Management in Udupi | Partner With REUNION";
 const PAGE_DESCRIPTION =
+  seo?.description ??
   "Partner with REUNION — hospitality and villa management in Udupi, Karnataka. List your property for professional marketing, guest operations, and revenue growth.";
 
 export const metadata: Metadata = {

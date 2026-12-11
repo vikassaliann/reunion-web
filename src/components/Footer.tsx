@@ -15,6 +15,8 @@ import {
 import { trackEmailClick, trackPhoneClick } from "@/lib/gtmEvents";
 interface FooterProps {
   variant?: "default" | "estate";
+  /** Hide Partner With Us links (e.g. Civil & Construction page) */
+  hidePartner?: boolean;
 }
 
 function NewsletterForm() {
@@ -64,7 +66,7 @@ function NewsletterForm() {
   );
 }
 
-export default function Footer({ variant = "default" }: FooterProps) {
+export default function Footer({ variant = "default", hidePartner = false }: FooterProps) {
   if (variant === "estate") {
     return (
       <footer className="bg-[#080808] border-t border-[#C9A84C]/20 px-6 md:px-20 py-16 w-full">
@@ -74,9 +76,11 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </Link>
           <div className="flex flex-wrap gap-8">
             <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/about">About Us</Link>
-            <Link href="/partner-with-us" className="font-futura text-sm text-[#C9A84C] hover:text-white transition-colors">Partner With Us</Link>
-            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="#">Privacy Policy</Link>
-            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="#">Terms of Service</Link>
+            {!hidePartner ? (
+              <Link href="/partner-with-us" className="font-futura text-sm text-[#C9A84C] hover:text-white transition-colors">Partner With Us</Link>
+            ) : null}
+            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/privacy-policy">Privacy Policy</Link>
+            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/terms-and-conditions">Terms of Service</Link>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p className="font-futura text-[10px] text-white/40 uppercase tracking-[0.2em] whitespace-nowrap">
@@ -96,11 +100,13 @@ export default function Footer({ variant = "default" }: FooterProps) {
         <div className="md:col-span-3 space-y-6">
           <p className="font-futura text-[10px] text-[#C9A84C] tracking-[0.3em] uppercase">Explore</p>
           <ul className="space-y-4">
-            <li><Link href="/partner-with-us" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider">Partner With Us</Link></li>
+            {!hidePartner ? (
+              <li><Link href="/partner-with-us" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider">Partner With Us</Link></li>
+            ) : null}
             <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/about">Our Story</Link></li>
             <li><Link href="/contact" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider text-left">Contact Us</Link></li>
-            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="#">Terms & Conditions</Link></li>
-            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="#">Privacy Policy</Link></li>
+            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/terms-and-conditions">Terms & Conditions</Link></li>
+            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/privacy-policy">Privacy Policy</Link></li>
           </ul>
         </div>
 
@@ -116,7 +122,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
               <a
                 href="tel:+919980208289"
                 className="hover:text-white transition-colors"
-                onClick={() => trackPhoneClick("footer")}
+                onClick={() => trackPhoneClick()}
               >
                 +91 99802 08289
               </a>
@@ -126,7 +132,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
               <a
                 href={`mailto:${REUNION_CONTACT_EMAIL}`}
                 className="hover:text-white transition-colors break-all"
-                onClick={() => trackEmailClick("footer")}
+                onClick={() => trackEmailClick()}
               >
                 {REUNION_CONTACT_EMAIL}
               </a>
@@ -134,11 +140,11 @@ export default function Footer({ variant = "default" }: FooterProps) {
             <p className="font-futura text-xs text-white/50 tracking-wider">
               Reservations & Enquiry:{" "}
               <a
-                href="mailto:reunionrevenue@gmail.com"
+                href={`mailto:${REUNION_CONTACT_EMAIL}`}
                 className="hover:text-white transition-colors break-all"
-                onClick={() => trackEmailClick("footer")}
+                onClick={() => trackEmailClick()}
               >
-                reunionrevenue@gmail.com
+                {REUNION_CONTACT_EMAIL}
               </a>
             </p>
           </div>
@@ -148,7 +154,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
         <div className="md:col-span-2 space-y-6">
           <p className="font-futura text-[10px] text-[#C9A84C] tracking-[0.3em] uppercase">Follow Us</p>
           <div className="flex gap-5 items-center">
-            <a aria-label="Facebook" href="https://www.facebook.com/share/1HEff1Dir3/" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[#C9A84C] transition-colors">
+            <a aria-label="Facebook" href={REUNION_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[#C9A84C] transition-colors">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>

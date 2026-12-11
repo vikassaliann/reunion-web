@@ -3,6 +3,10 @@ import { getKeywordSeo } from "@/data/keywordGuide";
 
 const BASE_URL = "https://www.reunionglobal.in";
 
+/** Keep /about SSG — was observed as cache-control: no-store on live Worker. */
+export const dynamic = "force-static";
+export const revalidate = 86400;
+
 const seo = getKeywordSeo("/about");
 const PAGE_TITLE = seo?.title ?? "About REUNION (Reunion Global) | Hospitality, Udupi";
 const PAGE_DESCRIPTION =
@@ -21,13 +25,20 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/about`,
     siteName: "REUNION",
     type: "website",
-    images: [{ url: "/logoo.png", width: 1080, height: 1080, alt: "About Reunion Global — Hospitality Management in Udupi" }],
+    images: [
+      {
+        url: "/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp",
+        width: 1200,
+        height: 630,
+        alt: "About Reunion Global — Hospitality Management in Udupi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/logoo.png"],
+    images: ["/properties/ocean-manor/reunion-ocean-manor-hoode-beach-udupi.webp"],
   },
 };
 

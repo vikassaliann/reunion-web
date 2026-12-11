@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import { PROPERTY_RELATED } from "@/data/propertyRelated";
 import { PROPERTY_GUESTS } from "@/data/propertyGuests";
+import { getPropertyNearbyPlaces } from "@/data/propertyNearby";
 import { CATEGORY_MAP } from "@/utils/categories";
 import ExpandablePageFaq from "@/components/ExpandablePageFaq";
 import { PROPERTY_FAQS } from "@/data/propertyFaqs";
@@ -12,8 +12,10 @@ import { altFor, galleryPhotoAlt } from "@/data/imageAlt";
 import {
   REUNION_CAFE_PHONE_DISPLAY,
   REUNION_DE_HOMES_PHONE_DISPLAY,
+  resolveWhatsAppDigits,
   REUNION_PHONE_DISPLAY,
 } from "@/data/factCheck";
+import { trackPhoneClick } from "@/lib/gtmEvents";
 
 /** Upscale small source files in lightbox so they fill the viewport like full-size property photos. */
 function LightboxPhoto({ src, alt }: { src: string; alt: string }) {
@@ -78,9 +80,7 @@ function propertyPhoneDisplay(propertyId: string) {
 }
 
 function propertyWhatsAppDigits(propertyId: string) {
-  const display = propertyPhoneDisplay(propertyId);
-  const digits = display.replace(/\D/g, "");
-  return digits.startsWith("91") ? digits : `91${digits}`;
+  return resolveWhatsAppDigits({ propertyId });
 }
 
 // Guest/Room capacity info per property
@@ -211,8 +211,6 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
   const faqs = PROPERTY_FAQS[property.id] ?? [];
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [touristOpen, setTouristOpen] = useState(false);
-
   const images = property.gallery && property.gallery.length > 0 ? property.gallery : [property.heroImage];
   const gridSlots = images.slice(0, 5);
   const extraPhotoCount = Math.max(0, images.length - 5);
@@ -237,6 +235,8 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
 
   const guestInfo = GUEST_INFO[property.id];
   const hasCapacityTags = property.bedrooms > 0 || Boolean(guestInfo?.length);
+  const nearbyPlaces = getPropertyNearbyPlaces(property.id);
+  const guidelines = PROPERTY_GUIDELINES[property.id];
 
   return (
     <section className="bg-[#060606] w-full">
@@ -423,7 +423,9 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
           {/* Block 1 — Overview through Guidelines */}
           <div className="lg:col-span-7 space-y-12 sm:space-y-16">
             <div className="space-y-6">
-              <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">Overview</h2>
+              <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
+                About {property.name}
+              </h2>
               {seoLead ? (
                 <p className="text-white/80 font-futura text-[15px] md:text-base leading-[2] font-light tracking-wide">
                   {seoLead}
@@ -444,49 +446,10 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
               )}
             </div>
 
-            {PROPERTY_RELATED[property.id]?.length ? (
-              <div className="space-y-4">
-                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">Similar stays</h2>
-                <p className="text-white/50 font-futura text-[13px] leading-relaxed font-light tracking-wide">
-                  {PROPERTY_RELATED[property.id].map((link, i) => (
-                    <span key={link.href}>
-                      {i > 0 ? " · " : null}
-                      <Link href={link.href} className="text-[#C9A84C]/90 hover:text-[#C9A84C] transition-colors">
-                        {link.label}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-              </div>
-            ) : null}
-
-            {CATEGORY_MAP[property.id]?.[0] === "beach-villas" ? (
-              <div className="space-y-3">
-                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
-                  More Beach Stays in Udupi
-                </h2>
-                <p className="font-futura text-sm text-white/50 font-light tracking-wide">
-                  <Link href="/properties/category/beach-villas" className="text-[#C9A84C] hover:underline">
-                    More Beach Stays in Udupi
-                  </Link>
-                </p>
-              </div>
-            ) : null}
-            {CATEGORY_MAP[property.id]?.[0] === "city-stays" ? (
-              <div className="space-y-3">
-                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
-                  More City Stays in Udupi
-                </h2>
-                <p className="font-futura text-sm text-white/50 font-light tracking-wide">
-                  <Link href="/properties/category/city-stays" className="text-[#C9A84C] hover:underline">
-                    More City Stays in Udupi
-                  </Link>
-                </p>
-              </div>
-            ) : null}
-
             <div className="space-y-6">
-              <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">Amenities & Details</h2>
+              <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
+                Rooms &amp; Amenities
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
                 {highlights.map((item, i) => (
                   <div key={i} className="flex items-center gap-4 group/item">
@@ -497,23 +460,12 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
                   </div>
                 ))}
               </div>
+              {property.id !== "ocean-cafe" && guidelines ? (
+                <p className="font-futura text-sm text-white/50 font-light leading-relaxed tracking-wide border-l border-white/10 pl-4">
+                  Power: {guidelines.power}. {guidelines.highlightDetail}.
+                </p>
+              ) : null}
             </div>
-
-            {property.id !== "ocean-cafe" && (
-              <div className="space-y-6">
-                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">Guidelines</h2>
-                <div className="space-y-4 font-futura text-sm tracking-wide font-light text-white/60">
-                  <div className="flex items-start gap-4">
-                    <span className="uppercase text-[#C9A84C] w-32 shrink-0 text-[11px] tracking-[0.2em] mt-0.5">Power</span>
-                    <span className="text-white/90">{PROPERTY_GUIDELINES[property.id]?.power || "Reliable Power Backup"}</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <span className="uppercase text-[#C9A84C] w-32 shrink-0 text-[11px] tracking-[0.2em] mt-0.5">Detail</span>
-                    <span className="text-white/90">{PROPERTY_GUIDELINES[property.id]?.highlightDetail || "Curated Comfort & Convenience"}</span>
-                  </div>
-                </div>
-              </div>
-            )}
 
           </div>
 
@@ -547,6 +499,7 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
             <div className="flex flex-col sm:flex-row gap-4">
               <a
                 href={`tel:+${propertyWhatsAppDigits(property.id)}`}
+                onClick={() => trackPhoneClick()}
                 className="inline-flex items-center justify-center px-8 py-4 border border-[#C9A84C]/40 bg-transparent text-[#C9A84C] hover:bg-[#C9A84C]/10 transition-all duration-300 font-futura text-[10px] tracking-[0.3em] uppercase"
               >
                 Call Us
@@ -565,57 +518,62 @@ export default function PropertyDetailSection({ property, mapLink, seoLead }: Pr
 
             <div className="space-y-4">
               <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
-                Nearby tourist places
+                Location &amp; Nearby Places
               </h2>
-              <button
-                type="button"
-                aria-expanded={touristOpen}
-                aria-controls="property-nearby-places"
-                onClick={() => setTouristOpen(!touristOpen)}
-                className="font-futura text-sm text-[#C9A84C]/90 hover:text-[#C9A84C] font-light tracking-wide transition-colors"
-              >
-                {touristOpen ? "Hide places" : "Show places"}
-              </button>
-              <div
-                id="property-nearby-places"
-                className={`overflow-hidden transition-all duration-500 ${touristOpen ? "max-h-[3200px] opacity-100" : "max-h-0 opacity-0"}`}
-              >
-                <div className="pt-4 space-y-8">
-                  {property.id !== "reunion-serene" && (
-                    <p className="font-futura text-[13px] text-white/55 font-light tracking-wide">
-                      <Link href="/blogs/tourist-places-in-udupi" className="text-[#C9A84C] hover:underline">
-                        See all tourist places in Udupi
-                      </Link>
-                    </p>
-                  )}
-                  {(property.id === "reunion-serene" ? SERENE_TOURIST_ROUTES : TOURIST_ROUTES).map((route, rIdx) => (
-                    <div key={rIdx} className="space-y-4">
-                      <h3 className="font-futura text-[10px] tracking-widest text-[#C9A84C] uppercase">{route.title}</h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {route.places.map((place, pIdx) => (
-                          <a
-                            key={pIdx}
-                            href={place.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-futura text-[13px] font-light tracking-wide text-white/70 hover:text-white transition-colors flex items-center gap-3"
-                          >
-                            <span className="w-1 h-1 bg-white/20 rounded-full shrink-0" />
-                            {place.name}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              {property.id !== "reunion-serene" ? (
+                <p className="font-futura text-[13px] text-white/55 font-light tracking-wide">
+                  <Link href="/blogs/tourist-places-in-udupi" className="text-[#C9A84C] hover:underline">
+                    See all tourist places in Udupi
+                  </Link>
+                </p>
+              ) : null}
+              <ul id="property-nearby-places" className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {nearbyPlaces.map((place) => (
+                  <li key={place.name}>
+                    <a
+                      href={place.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-futura text-[13px] font-light tracking-wide text-white/70 hover:text-white transition-colors flex items-center gap-3"
+                    >
+                      <span className="w-1 h-1 bg-white/20 rounded-full shrink-0" />
+                      {place.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            {CATEGORY_MAP[property.id]?.[0] === "beach-villas" ? (
+              <div className="space-y-3">
+                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
+                  More Beach Stays in Udupi
+                </h2>
+                <p className="font-futura text-sm text-white/50 font-light tracking-wide">
+                  <Link href="/properties/category/beach-villas" className="text-[#C9A84C] hover:underline">
+                    Browse beach villas in Udupi
+                  </Link>
+                </p>
+              </div>
+            ) : null}
+            {CATEGORY_MAP[property.id]?.[0] === "city-stays" ? (
+              <div className="space-y-3">
+                <h2 className="font-futura text-[11px] tracking-[0.3em] text-white/40 uppercase">
+                  More City Stays in Udupi
+                </h2>
+                <p className="font-futura text-sm text-white/50 font-light tracking-wide">
+                  <Link href="/properties/category/city-stays" className="text-[#C9A84C] hover:underline">
+                    Browse city stays in Udupi
+                  </Link>
+                </p>
+              </div>
+            ) : null}
           </div>
         </div>
 
         {faqs.length > 0 ? (
           <div className="border-t border-white/5 py-14 md:py-20 mt-4 max-w-3xl mx-auto w-full">
-            <ExpandablePageFaq faqs={faqs} noDividers />
+            <ExpandablePageFaq faqs={faqs} title={`${property.name} FAQs`} noDividers />
           </div>
         ) : null}
       </div>

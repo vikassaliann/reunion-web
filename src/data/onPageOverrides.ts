@@ -10,10 +10,10 @@ export const ON_PAGE_OVERRIDES: Record<
   }>
 > = {
   "/": {
-    title: "REUNION | Luxury Villas & Beach Stays in Udupi, Karnataka",
-    h1: "Luxury Villas & Beach Stays in Udupi",
+    title: "Stay in Udupi | Luxury Beach Villas & Beach Venue | REUNION",
+    h1: "Luxury Stays in Udupi, by the Arabian Sea",
     description:
-      "Luxury beach and city villas, Ocean Café on Mattu Beach, candlelight dinners, and beach weddings & events in Udupi, Karnataka. Book with REUNION.",
+      "Stay in Udupi with REUNION: luxury beach villas, private city homes, boutique hotel suites and a beach venue for weddings and celebrations.",
   },
   "/properties": {
     title: "Places to Stay in Udupi | Villas, Suites & Hotels | REUNION",
@@ -25,7 +25,7 @@ export const ON_PAGE_OVERRIDES: Record<
   },
   "/properties/category/beach-villas": {
     title: "Beach Stay in Udupi | Beachfront Villas | REUNION",
-    h1: "Beach Villas in Udupi",
+    h1: "Beach Stays in Udupi",
     description:
       "Beach stays in Udupi, steps from the sand: private beachfront villas with sea-facing balconies for couples, families and groups. Enquire with REUNION.",
   },
@@ -36,8 +36,8 @@ export const ON_PAGE_OVERRIDES: Record<
       "Homestays in Udupi with the privacy of a villa: furnished homes near Sri Krishna Matha with kitchens, AC bedrooms and parking. By REUNION.",
   },
   "/wellness": {
-    title: "Spa & Ayurveda in Udupi | Wellness at REUNION",
-    h1: "Spa & Ayurveda in Udupi",
+    title: "Spa & Ayurveda Wellness in Udupi | REUNION",
+    h1: "Spa & Ayurveda Wellness in Udupi",
     description:
       "Ayurveda, beach yoga, spa, meditation and naturopathy in Udupi with Tapovana Life, Manipal — wellness add-ons for REUNION guests.",
   },
@@ -63,13 +63,13 @@ export const ON_PAGE_OVERRIDES: Record<
   },
   "/properties/de-homes": {
     title: "REUNION De Homes | Suites near Krishna Temple, Udupi",
-    h1: "De Homes — Premium Suites near Sri Krishna Temple",
+    h1: "De Homes, Suites near Sri Krishna Temple, Udupi",
     description:
       "Boutique suites near Sri Krishna Temple, Udupi — Presidential Suite, balcony rooms and executive rooms. De Homes by REUNION, Udupi city.",
   },
   "/properties/d-square": {
     title: "REUNION D Square | Hotel & Resort in Koteshwara, Udupi",
-    h1: "REUNION D Square — Hotel & Resort in Koteshwara, Udupi",
+    h1: "D Square, Hotel & Resort in Koteshwara, Udupi",
     description:
       "REUNION D Square in Koteshwara, Udupi — hotel and resort rooms on the Udupi–Kundapura coast for families, pilgrims and coastal travellers.",
     lead:
@@ -78,7 +78,23 @@ export const ON_PAGE_OVERRIDES: Record<
   },
   "/properties/arya": {
     title: "REUNION Arya | Studio Apartments in Udupi",
-    h1: "Arya — Studio Apartments in Udupi",
+    h1: "Arya Studio Stays in Udupi",
+  },
+  "/contact": {
+    title: "Contact REUNION | Book Villas & Beach Venue in Udupi",
+  },
+  "/dining": {
+    title: "Udupi Cafe on Mattu Beach | Reunion Ocean Café",
+  },
+  "/civil-construction": {
+    title: "Civil & Construction Services in Udupi | Reunion Global",
+    h1: "Civil & Construction / Building Your Dreams",
+    description:
+      "Reunion Global offers turnkey civil construction, renovation and interior projects in Udupi. Houses, commercial buildings and interiors, all handled end to end. Get a free consultation.",
+  },
+  "/partner-with-us": {
+    title: "Hospitality Management in Udupi | Partner With REUNION",
+    h1: "Hospitality Management in Udupi: Partner With REUNION",
   },
   "/properties/reunion-serene": {
     title: "REUNION Serene | Pool Villa near Shivamogga & Jog Falls",

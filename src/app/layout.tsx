@@ -6,6 +6,7 @@ import { PartnerProvider } from '@/components/PartnerContext'
 import { EnquiryProvider } from '@/components/EnquiryContext'
 
 import GoldScrollShimmer from '@/components/GoldScrollShimmer'
+import StickyWhatsApp from '@/components/StickyWhatsApp'
 import { getKeywordSeo } from '@/data/keywordGuide'
 import {
   REUNION_CONTACT_EMAIL,
@@ -17,16 +18,20 @@ import {
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-WMZL2TTL'
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
+/** Content site: prerender HTML; only /api/* stays dynamic (Server Error Fix Brief). */
+export const dynamic = 'force-static'
+export const revalidate = 86400
+
 // Staging environment noindex protection (Item 17)
 const isProduction =
   process.env.NODE_ENV === 'production' &&
   (process.env.NEXT_PUBLIC_NOINDEX !== 'true');
 
 const homeSeo = getKeywordSeo('/');
-const HOME_TITLE = homeSeo?.title ?? 'REUNION | Luxury Villas in Udupi & Beach Stays, Karnataka';
+const HOME_TITLE = homeSeo?.title ?? 'Stay in Udupi | Luxury Beach Villas & Beach Venue | REUNION';
 const HOME_DESCRIPTION =
   homeSeo?.description ??
-  'Luxury beach and city villas, a beachfront café, candlelight dinners and a wedding venue in Udupi, Karnataka. Book your stay with REUNION.';
+  'Stay in Udupi with REUNION: luxury beach villas, private city homes, boutique hotel suites and a beach venue for weddings and celebrations.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.reunionglobal.in'),
@@ -124,6 +129,7 @@ const websiteSchema = {
   name: 'REUNION',
   alternateName: 'Reunion Global',
   url: 'https://www.reunionglobal.in',
+  description: HOME_DESCRIPTION,
   publisher: {
     '@type': 'Organization',
     name: 'REUNION',
@@ -186,6 +192,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <PartnerProvider>
             <EnquiryProvider>
               {children}
+              <StickyWhatsApp />
             </EnquiryProvider>
           </PartnerProvider>
         </ContactProvider>

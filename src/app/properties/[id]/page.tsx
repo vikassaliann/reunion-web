@@ -118,6 +118,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
+/** Schema `name` — property display name only, not the SEO title tail. */
+function schemaLodgingName(property: typeof properties[0]): string {
+  return property.name.toUpperCase().startsWith("REUNION ")
+    ? property.name
+    : `REUNION ${property.name}`;
+}
+
 // LodgingBusiness / Restaurant JSON-LD (Developer Brief task 1)
 function getPropertySchema(property: typeof properties[0]) {
   const isCafe = property.id === 'ocean-cafe';
@@ -125,7 +132,7 @@ function getPropertySchema(property: typeof properties[0]) {
   const mapUrl = MAP_LINKS[property.id];
   const seo = PROPERTY_SEO[property.id];
   const keywordSeo = getPropertyKeywordSeo(property.id);
-  const propertyTitle = seo?.title || `REUNION ${property.name}`;
+  const schemaName = schemaLodgingName(property);
   const propertyDescription =
     keywordSeo?.description || seo?.description || property.description;
 
@@ -143,8 +150,8 @@ function getPropertySchema(property: typeof properties[0]) {
       '@type': 'Restaurant',
       additionalType: 'https://schema.org/Restaurant',
       identifier: 'reunion-ocean-cafe',
-      name: propertyTitle,
-      description: property.description,
+      name: "REUNION Ocean Café",
+      description: propertyDescription,
       url: `${BASE_URL}/dining`,
       image: allImages,
       telephone: '+91-9972231289',
@@ -181,6 +188,31 @@ function getPropertySchema(property: typeof properties[0]) {
     };
   }
 
+  // Velvet Tides: Fact Register incomplete — name + description only (no invented geo/occupancy)
+  if (property.id === "reunion-velvet-tides") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      identifier: "reunion-velvet-tides",
+      name: "REUNION Velvet Tides",
+      description: propertyDescription,
+      url: `${BASE_URL}/properties/reunion-velvet-tides`,
+      telephone: "+91-99802-08289",
+      image: allImages,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Udupi",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+      parentOrganization: {
+        "@type": "Organization",
+        name: "REUNION",
+        url: BASE_URL,
+      },
+    };
+  }
+
   const bedroomsCount = property.bedrooms || 1;
   const bathroomsCount = property.bedrooms || 1;
   const maxGuests = maxGuestsForProperty(property.id, bedroomsCount);
@@ -195,14 +227,9 @@ function getPropertySchema(property: typeof properties[0]) {
     value: true,
   }));
 
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LodgingBusiness',
-    additionalType: isHotel
-      ? 'https://schema.org/Hotel'
-      : 'https://schema.org/VacationRental',
+  const lodgingBase = {
     identifier: `reunion-${property.id}`,
-    name: propertyTitle,
+    name: schemaName,
     description: propertyDescription,
     url: `${BASE_URL}/properties/${property.id}`,
     telephone: '+91-99802-08289',
@@ -224,7 +251,7 @@ function getPropertySchema(property: typeof properties[0]) {
     containsPlace: {
       '@type': 'Accommodation',
       additionalType: 'https://schema.org/Accommodation',
-      name: propertyTitle,
+      name: schemaName,
       description: propertyDescription,
       numberOfBedrooms: bedroomsCount,
       numberOfBathroomsTotal: bathroomsCount,
@@ -254,6 +281,21 @@ function getPropertySchema(property: typeof properties[0]) {
       '@type': 'ImageObject',
       url: img,
     })),
+  };
+
+  if (isHotel) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Hotel',
+      ...lodgingBase,
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LodgingBusiness',
+    additionalType: 'https://schema.org/VacationRental',
+    ...lodgingBase,
   };
 }
 

@@ -797,40 +797,76 @@
       "to": "/properties/const/nemmadi-constructions-project-udupi-2.webp"
     },
     {
-      "from": "/properties/ocean cafe/herooc.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"
+      "from": "/properties/ocean%20cafe/herooc.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc1.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
+      "from": "/properties/ocean-cafe/herooc.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc2.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
+      "from": "/properties/ocean%20cafe/oc1.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc3.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
+      "from": "/properties/ocean-cafe/oc1.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc4.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp"
+      "from": "/properties/ocean%20cafe/oc2.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc5.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
+      "from": "/properties/ocean-cafe/oc2.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
     },
     {
-      "from": "/properties/ocean cafe/oc6.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
+      "from": "/properties/ocean%20cafe/oc3.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean1.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
+      "from": "/properties/ocean-cafe/oc3.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean4.png",
-      "to": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
+      "from": "/properties/ocean%20cafe/oc4.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp"
+    },
+    {
+      "from": "/properties/ocean-cafe/oc4.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp"
+    },
+    {
+      "from": "/properties/ocean%20cafe/oc5.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
+    },
+    {
+      "from": "/properties/ocean-cafe/oc5.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
+    },
+    {
+      "from": "/properties/ocean%20cafe/oc6.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
+    },
+    {
+      "from": "/properties/ocean-cafe/oc6.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
+    },
+    {
+      "from": "/properties/ocean%20cafe/ocean1.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
+    },
+    {
+      "from": "/properties/ocean-cafe/ocean1.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
+    },
+    {
+      "from": "/properties/ocean%20cafe/ocean4.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
+    },
+    {
+      "from": "/properties/ocean-cafe/ocean4.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
     },
     {
       "from": "/properties/popular/elite.png",
@@ -949,144 +985,100 @@
       "to": "/properties/experiences/exp9.png"
     },
     {
-      "from": "/properties/ocean cafe/cafevd.mp4",
-      "to": "/properties/ocean-cafe/cafevd.mp4"
-    },
-    {
       "from": "/properties/ocean%20cafe/cafevd.mp4",
       "to": "/properties/ocean-cafe/cafevd.mp4"
     },
     {
-      "from": "/properties/ocean cafe/ocean2.png",
-      "to": "/properties/ocean-cafe/ocean2.png"
+      "from": "/properties/ocean-cafe/ocean2.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean2.png",
-      "to": "/properties/ocean-cafe/ocean2.png"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean3.png",
-      "to": "/properties/ocean-cafe/ocean3.png"
+      "from": "/properties/ocean-cafe/ocean3.png",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean3.png",
-      "to": "/properties/ocean-cafe/ocean3.png"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean5.jpeg",
-      "to": "/properties/ocean-cafe/ocean5.jpeg"
+      "from": "/properties/ocean-cafe/ocean5.jpeg",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean5.jpeg",
-      "to": "/properties/ocean-cafe/ocean5.jpeg"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean6.webp",
-      "to": "/properties/ocean-cafe/ocean6.webp"
+      "from": "/properties/ocean-cafe/ocean6.webp",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean6.webp",
-      "to": "/properties/ocean-cafe/ocean6.webp"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean7.webp",
-      "to": "/properties/ocean-cafe/ocean7.webp"
+      "from": "/properties/ocean-cafe/ocean7.webp",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean7.webp",
-      "to": "/properties/ocean-cafe/ocean7.webp"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean8.webp",
-      "to": "/properties/ocean-cafe/ocean8.webp"
+      "from": "/properties/ocean-cafe/ocean8.webp",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean8.webp",
-      "to": "/properties/ocean-cafe/ocean8.webp"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
     },
     {
-      "from": "/properties/ocean cafe/ocean9.webp",
-      "to": "/properties/ocean-cafe/ocean9.webp"
+      "from": "/properties/ocean-cafe/ocean9.webp",
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
       "from": "/properties/ocean%20cafe/ocean9.webp",
-      "to": "/properties/ocean-cafe/ocean9.webp"
-    },
-    {
-      "from": "/properties/ocean cafe/oceancafe.mp4",
-      "to": "/properties/ocean-cafe/oceancafe.mp4"
+      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
       "from": "/properties/ocean%20cafe/oceancafe.mp4",
       "to": "/properties/ocean-cafe/oceancafe.mp4"
     },
     {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"
-    },
-    {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"
-    },
-    {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-1.webp"
     },
     {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
-    },
-    {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-2.webp"
-    },
-    {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-3.webp"
     },
     {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp"
-    },
-    {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-4.webp"
-    },
-    {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
     },
     {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-5.webp"
     },
     {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
-    },
-    {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-6.webp"
     },
     {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
-    },
-    {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp",
       "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-7.webp"
-    },
-    {
-      "from": "/properties/ocean cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp",
-      "to": "/properties/ocean-cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp"
     },
     {
       "from": "/properties/ocean%20cafe/reunion-ocean-cafe-photo-mattu-beach-udupi-8.webp",

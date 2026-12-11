@@ -3,8 +3,15 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import ContactForm from "./ContactForm";
 
+export type EnquiryDraft = {
+  preference?: string;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: string;
+};
+
 interface EnquiryContextType {
-  open: (defaultPreference?: string) => void;
+  open: (arg?: string | EnquiryDraft) => void;
   close: () => void;
 }
 
@@ -20,11 +27,11 @@ export function useEnquiry() {
 function EnquiryOverlayUI({
   isOpen,
   onClose,
-  defaultPreference,
+  draft,
 }: {
   isOpen: boolean;
   onClose: () => void;
-  defaultPreference: string;
+  draft: EnquiryDraft;
 }) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,7 +85,16 @@ function EnquiryOverlayUI({
         onClick={(e) => e.stopPropagation()}
         className="relative z-10 w-full max-w-md max-h-[85vh] overflow-y-auto bg-[#0f0e0e] border border-[#C9A84C]/25 mx-auto p-6 sm:p-10 shadow-[0_16px_60px_rgba(0,0,0,0.8)]"
       >
-        <ContactForm defaultPreference={defaultPreference} propertyDropdown />
+        {/* remount form when draft changes so defaults apply cleanly */}
+        <ContactForm
+          key={`${draft.preference ?? ""}-${draft.checkIn ?? ""}-${draft.checkOut ?? ""}-${draft.guests ?? ""}-${isOpen}`}
+          defaultPreference={draft.preference ?? ""}
+          defaultCheckIn={draft.checkIn ?? ""}
+          defaultCheckOut={draft.checkOut ?? ""}
+          defaultGuests={draft.guests ?? ""}
+          propertyDropdown
+          whatsappNumber="919980208289"
+        />
       </div>
     </div>
   );
@@ -86,24 +102,31 @@ function EnquiryOverlayUI({
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [defaultPreference, setDefaultPreference] = useState("");
+  const [draft, setDraft] = useState<EnquiryDraft>({});
 
   return (
     <EnquiryCtx.Provider
       value={{
-        open: (pref = "") => {
-          setDefaultPreference(pref);
+        open: (arg) => {
+          if (typeof arg === "string") {
+            setDraft(arg ? { preference: arg } : {});
+          } else if (arg && typeof arg === "object") {
+            setDraft({
+              preference: arg.preference ?? "",
+              checkIn: arg.checkIn ?? "",
+              checkOut: arg.checkOut ?? "",
+              guests: arg.guests ?? "",
+            });
+          } else {
+            setDraft({});
+          }
           setIsOpen(true);
         },
         close: () => setIsOpen(false),
       }}
     >
       {children}
-      <EnquiryOverlayUI
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        defaultPreference={defaultPreference}
-      />
+      <EnquiryOverlayUI isOpen={isOpen} onClose={() => setIsOpen(false)} draft={draft} />
     </EnquiryCtx.Provider>
   );
 }

@@ -76,7 +76,7 @@ export default function ReunionMapSection() {
   }, []);
 
   return (
-    <section className="reveal border-t border-[#C9A84C]/10 bg-[#080808] py-16 md:py-24" id="reunion-map">
+    <section className="border-t border-[#C9A84C]/10 bg-[#080808] py-16 md:py-24" id="reunion-map">
       <div className="max-w-7xl mx-auto page-pad">
         <div className="text-center mb-10 md:mb-14">
           <span className="font-cinzel text-[10px] tracking-[0.5em] text-[#C9A84C] uppercase block mb-3">Interactive Directory</span>

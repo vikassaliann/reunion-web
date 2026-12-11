@@ -25,7 +25,7 @@ export default function PartnerWithUsPage() {
         <div className="relative z-10 w-full max-w-4xl mx-auto page-pad pb-14 pt-28">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Partner With Us" }]} />
           <h1 className="mt-8 text-3xl sm:text-5xl font-light tracking-[0.12em] uppercase">
-            Partner With REUNION
+            Hospitality Management in Udupi: Partner With REUNION
           </h1>
           <p className="mt-4 max-w-xl text-sm text-white/55 font-light leading-relaxed tracking-wide">
             List your villa, homestay, or hospitality property with REUNION — villa management, marketing, and guest operations across Udupi and Coastal Karnataka.

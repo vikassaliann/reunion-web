@@ -6,10 +6,13 @@ import OceanCafeDining from "@/components/dining/OceanCafeDining";
 import { CoffeeSteam, WaveSteamPattern } from "@/components/dining/CafeDecor";
 import {
   OCEAN_CAFE_HERO_IMAGE,
+  OCEAN_CAFE_OVERVIEW_LEAD,
   OCEAN_CAFE_VIDEO,
   OCEAN_CAFE_VIDEO_HEIGHT,
   OCEAN_CAFE_VIDEO_WIDTH,
 } from "@/data/oceanCafePage";
+
+const MATTU_GEO = { lat: 13.2850, lng: 74.7150 };
 import type { Metadata } from "next";
 import KeywordFaqJsonLd from "@/components/KeywordFaqJsonLd";
 import KeywordSeoSections from "@/components/KeywordSeoSections";
@@ -58,12 +61,14 @@ export const metadata: Metadata = {
 
 function getRestaurantSchema() {
   const images = cafe.gallery.map((img) => `${BASE_URL}${img}`);
+  const schemaDescription = PAGE_DESCRIPTION || OCEAN_CAFE_OVERVIEW_LEAD;
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: "REUNION Ocean Café",
-    description: cafe.description,
+    description: schemaDescription,
     url: `${BASE_URL}/dining`,
+    menu: `${BASE_URL}/dining#menu`,
     image: images,
     telephone: CAFE_PHONE.replace(/\s/g, ""),
     servesCuisine: [
@@ -85,6 +90,11 @@ function getRestaurantSchema() {
       addressRegion: "Karnataka",
       postalCode: "576101",
       addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: MATTU_GEO.lat,
+      longitude: MATTU_GEO.lng,
     },
     openingHoursSpecification: [
       {
@@ -158,8 +168,8 @@ export default function DiningPage() {
           <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-10 lg:px-12">
             <div className="flex flex-col items-center text-center">
               <CoffeeSteam className="w-10 h-14 text-[#c9a84c]/80 mb-6" />
-              <h1 className="font-futura text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-[#f4ebe1] uppercase tracking-[0.18em] md:tracking-[0.28em] leading-tight">
-                Reunion Ocean Café
+              <h1 className="font-futura text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-[#f4ebe1] uppercase tracking-[0.12em] md:tracking-[0.2em] leading-tight max-w-4xl">
+                {diningSeo?.h1 ?? "Reunion Ocean Café, a Beach Café in Udupi"}
               </h1>
               <p className="mt-4 font-futura text-[10px] tracking-[0.35em] text-[#c9a84c] uppercase">
                 Mattu Beach, Udupi

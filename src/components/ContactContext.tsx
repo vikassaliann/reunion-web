@@ -71,20 +71,8 @@ const CONTACT_INFO: ContactItem[] = [
       </svg>
     ),
     label: "Reservations & Enquiry",
-    value: "reunionrevenue@gmail.com",
-    href: "mailto:reunionrevenue@gmail.com",
-  },
-  {
-    type: "normal",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
-    label: "Reservations & Enquiry",
-    value: "reunionrevenue@gmail.com",
-    href: "mailto:reunionrevenue@gmail.com",
+    value: "support@reunionglobal.in",
+    href: "mailto:support@reunionglobal.in",
   },
   {
     type: "socials",
@@ -113,7 +101,7 @@ const CONTACT_INFO: ContactItem[] = [
       },
       {
         name: "Facebook",
-        href: "https://www.facebook.com/share/1HEff1Dir3/",
+        href: REUNION_FACEBOOK_URL,
         icon: (
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4">
             <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />

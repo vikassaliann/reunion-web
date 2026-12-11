@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 const BASE_URL = "https://www.reunionglobal.in";
 
-const PAGE_TITLE = "Nemmadi Constructions | Building Your Dreams, Udupi";
+const PAGE_TITLE = "Civil & Construction Services in Udupi | Reunion Global";
 const PAGE_DESCRIPTION =
-  "Nemmadi Constructions in Ambalpady, Udupi — residential and commercial construction, interior design, and real estate. Timely delivery, transparency, and Vastu-compliant builds.";
+  "Reunion Global offers turnkey civil construction, renovation and interior projects in Udupi. Houses, commercial buildings and interiors, all handled end to end. Get a free consultation.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -16,10 +16,21 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/civil-construction`,
     siteName: "REUNION",
     type: "website",
-    images: [{ url: "/properties/const/nemmadi-constructions-project-udupi-1.webp", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/properties/const/nemmadi-constructions-project-udupi-1.webp",
+        width: 1200,
+        height: 630,
+        alt: "Reunion Global Civil & Construction, Udupi",
+      },
+    ],
   },
 };
 
-export default function CivilConstructionLayout({ children }: { children: React.ReactNode }) {
+export default function CivilConstructionLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return children;
 }

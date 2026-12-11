@@ -29,13 +29,20 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/blogs`,
     siteName: "REUNION",
     type: "website",
-    images: [{ url: "/logoo.png", width: 1080, height: 1080, alt: "REUNION Blogs — Udupi Travel Guides" }],
+    images: [
+      {
+        url: "/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp",
+        width: 1200,
+        height: 630,
+        alt: "REUNION Blogs — Udupi Travel Guides",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/logoo.png"],
+    images: ["/properties/ocean-cafe/reunion-ocean-cafe-hero-mattu-beach-udupi.webp"],
   },
 };
 

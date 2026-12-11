@@ -50,11 +50,6 @@ const CONTACT_ROWS = [
     value: REUNION_CONTACT_EMAIL,
     href: `mailto:${REUNION_CONTACT_EMAIL}`,
   },
-  {
-    label: "Reservations & Enquiry",
-    value: "reunionrevenue@gmail.com",
-    href: "mailto:reunionrevenue@gmail.com",
-  },
 ];
 
 const SOCIAL_LINKS = [

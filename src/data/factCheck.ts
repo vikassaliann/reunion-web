@@ -22,7 +22,60 @@ export const REUNION_SOCIAL_SAME_AS = [
 ] as const;
 
 export const REUNION_CAFE_PHONE_DISPLAY = "+91 99722 31289";
+export const REUNION_CAFE_WHATSAPP_DIGITS = "919972231289";
 export const REUNION_DE_HOMES_PHONE_DISPLAY = "+91 93807 40060";
+export const REUNION_DE_HOMES_WHATSAPP_DIGITS = "919380740060";
+
+function foldWhatsAppKey(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .trim();
+}
+
+/**
+ * Route WhatsApp by property / enquiry selection:
+ * Ocean Café → café line; De Homes → De Homes line; everything else → main REUNION.
+ * Candlelight / beach birthday always go to café WhatsApp.
+ */
+export function resolveWhatsAppDigits(input?: {
+  propertyId?: string;
+  preference?: string;
+  enquiryType?: string;
+}): string {
+  const id = (input?.propertyId || "").toLowerCase().trim();
+  const pref = foldWhatsAppKey(input?.preference || "");
+  const type = foldWhatsAppKey(input?.enquiryType || "");
+  const blob = `${pref} ${type}`;
+
+  if (id === "ocean-cafe") return REUNION_CAFE_WHATSAPP_DIGITS;
+  if (id === "de-homes") return REUNION_DE_HOMES_WHATSAPP_DIGITS;
+
+  if (
+    pref.includes("de homes") ||
+    pref.includes("de-homes") ||
+    pref.includes("dehomes")
+  ) {
+    return REUNION_DE_HOMES_WHATSAPP_DIGITS;
+  }
+
+  // Café property, dining, candlelight dinner, beach birthday
+  if (
+    pref.includes("cafe") ||
+    type.includes("ocean cafe") ||
+    blob.includes("candlelight") ||
+    blob.includes("candle light") ||
+    blob.includes("beach birthday") ||
+    blob.includes("birthday")
+  ) {
+    return REUNION_CAFE_WHATSAPP_DIGITS;
+  }
+
+  if (pref.length > 0) return REUNION_WHATSAPP_DIGITS;
+
+  return REUNION_WHATSAPP_DIGITS;
+}
 
 /** Office / org address — contact, footer, Organization JSON-LD */
 export const REUNION_OFFICE_ADDRESS = {

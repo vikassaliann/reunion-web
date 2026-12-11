@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   try {
     const data = await request.json();
@@ -48,7 +50,7 @@ export async function POST(request: Request) {
       port: Number(process.env.SMTP_PORT) || 465,
       secure: true,
       auth: {
-        user: process.env.SMTP_USER || process.env.EMAIL_USER || 'reunionrevenue@gmail.com',
+        user: process.env.SMTP_USER || process.env.EMAIL_USER || 'support@reunionglobal.in',
         pass: process.env.SMTP_PASS || process.env.EMAIL_PASS || '',
       },
     });
@@ -56,8 +58,8 @@ export async function POST(request: Request) {
     // Send Mail (if credentials present) or log payload in dev
     if (process.env.SMTP_PASS || process.env.EMAIL_PASS) {
       await transporter.sendMail({
-        from: `"Reunion Partner Form" <${process.env.SMTP_USER || 'reunionrevenue@gmail.com'}>`,
-        to: process.env.PARTNER_EMAIL || 'reunionrevenue@gmail.com',
+        from: `"Reunion Partner Form" <${process.env.SMTP_USER || 'support@reunionglobal.in'}>`,
+        to: process.env.PARTNER_EMAIL || 'support@reunionglobal.in',
         subject: emailSubject,
         html: htmlContent,
       });

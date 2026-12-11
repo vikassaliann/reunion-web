@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/properties`,
     siteName: 'REUNION',
     type: 'website',
-    images: [{ url: '/logoo.png', width: 1080, height: 1080, alt: 'Reunion Global — Luxury Properties Collection in Udupi' }],
+    images: [{ url: '/properties/ocean-elite/reunion-ocean-elite-hoode-beach-udupi.webp', width: 1200, height: 630, alt: 'Reunion Global — Luxury Properties Collection in Udupi' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ['/logoo.png'],
+    images: ['/properties/ocean-elite/reunion-ocean-elite-hoode-beach-udupi.webp'],
   },
 };
 
@@ -110,6 +110,53 @@ export default function PropertiesPage() {
              <FilterDropdown currentCategory="all" />
           </div>
 
+          <div className="mb-14 md:mb-16 max-w-3xl mx-auto space-y-8">
+            <div>
+              <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-2">
+                Beach Villas
+              </h2>
+              <p className="font-futura text-sm text-white/55 font-light tracking-wide">
+                <Link href="/properties/category/beach-villas" className="text-[#C9A84C] hover:underline">
+                  Private beach villas in Udupi
+                </Link>
+                {" "}at Mattu, Hoode, Kapu, Uchila and Malpe.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-2">
+                City Villas &amp; Homestays
+              </h2>
+              <p className="font-futura text-sm text-white/55 font-light tracking-wide">
+                <Link href="/properties/category/city-stays" className="text-[#C9A84C] hover:underline">
+                  Homestays in Udupi near Krishna Matha
+                </Link>
+                {" "}and Manipal-friendly city homes.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-2">
+                Hotel Stays
+              </h2>
+              <p className="font-futura text-sm text-white/55 font-light tracking-wide">
+                <Link href="/properties/category/hotel-stays" className="text-[#C9A84C] hover:underline">
+                  Hotels in Udupi
+                </Link>
+                {" "}— De Homes suites and D Square in Koteshwara.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-futura text-xl sm:text-2xl text-white font-light uppercase tracking-[0.15em] mb-2">
+                Beyond Udupi: Shivamogga
+              </h2>
+              <p className="font-futura text-sm text-white/55 font-light tracking-wide">
+                <Link href="/properties/category/shivamogga-stays" className="text-[#C9A84C] hover:underline">
+                  Shimoga accommodation
+                </Link>
+                {" "}at Reunion Serene pool villa near Jog Falls.
+              </p>
+            </div>
+          </div>
+
           {/* Properties List - Alternating Layout */}
           <div className="space-y-24 md:space-y-32">
             {properties.filter(p => p.id !== "ocean-cafe").map((prop, index) => {
@@ -122,13 +169,13 @@ export default function PropertiesPage() {
                     <span className="font-futura text-[10px] tracking-[0.4em] text-[#C9A84C] uppercase block">
                       {prop.location}
                     </span>
-                    <h2 className="font-futura text-3xl sm:text-4xl text-white font-light uppercase tracking-wider leading-tight">
+                    <h3 className="font-futura text-3xl sm:text-4xl text-white font-light uppercase tracking-wider leading-tight">
                       {prop.name.toUpperCase().startsWith("REUNION ") ? (
                         <>Reunion<br />{prop.name.substring(8)}</>
                       ) : (
                         <>Reunion<br />{prop.name}</>
                       )}
-                    </h2>
+                    </h3>
                     <p className="text-white/40 text-sm leading-relaxed font-futura font-light tracking-wide max-w-md">
                       {prop.description.length > 180 ? `${prop.description.substring(0, 180)}...` : prop.description}
                     </p>
@@ -149,6 +196,8 @@ export default function PropertiesPage() {
                       <img
                         src={prop.heroImage}
                         alt={heroImageAlt(prop.heroImage, prop.name, prop.location)}
+                        width={1200}
+                        height={900}
                         loading={index < 2 ? "eager" : "lazy"}
                         className="w-full h-full object-cover transition-transform duration-700"
                       />

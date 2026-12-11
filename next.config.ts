@@ -2,21 +2,29 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import imageRedirects from "./scripts/image-redirect-map.json";
 
-const fixFirstImageRedirects = (imageRedirects.renames ?? []).map(
-  ({ from, to }: { from: string; to: string }) => ({
+// Never redirect a URL to itself — that causes infinite 308 loops (broke dining images).
+const fixFirstImageRedirects = (imageRedirects.renames ?? [])
+  .filter(({ from, to }: { from: string; to: string }) => from !== to)
+  .map(({ from, to }: { from: string; to: string }) => ({
     source: from,
     destination: to,
     permanent: true as const,
-  })
-);
+  }));
 
 const nextConfig: NextConfig = {
+  // Allow both localhost and 127.0.0.1 for HMR / client hydration in dev.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
+  // Avoid /_next/image CPU work inside the Cloudflare Worker (error 1102).
+  // Assets are already WebP under /public; serve them as static files.
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     qualities: [100, 75],
   },
   async redirects() {
     return [
+      // Legacy image URLs must 301 to final assets in one hop (before folder rewrites).
+      ...fixFirstImageRedirects,
       {
         source: "/properties/de-square",
         destination: "/properties/d-square",
@@ -72,7 +80,6 @@ const nextConfig: NextConfig = {
         destination: "/properties/ocean-cafe/oceancafe.mp4",
         permanent: true,
       },
-      ...fixFirstImageRedirects,
     ];
   },
   async headers() {
@@ -82,7 +89,37 @@ const nextConfig: NextConfig = {
         value: "public, max-age=86400, stale-while-revalidate=604800",
       },
     ];
+    const htmlCache = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=3600, stale-while-revalidate=86400",
+      },
+    ];
     return [
+      {
+        source: "/",
+        headers: htmlCache,
+      },
+      {
+        source: "/about",
+        headers: htmlCache,
+      },
+      {
+        source: "/dining",
+        headers: htmlCache,
+      },
+      {
+        source: "/events",
+        headers: htmlCache,
+      },
+      {
+        source: "/contact",
+        headers: htmlCache,
+      },
+      {
+        source: "/properties",
+        headers: htmlCache,
+      },
       {
         source: "/properties/:path*",
         headers: imageCache,
@@ -117,7 +154,14 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Wrangler/miniflare during `next build` breaks CI (workerd _cf_ALARM SQLite mismatch).
-if (process.env.npm_lifecycle_event === "dev") {
+/**
+ * Do NOT start Miniflare on ordinary `npm run dev`.
+ * With OpenNext R2/DO cache bindings, local workerd hits:
+ *   SQLite _cf_ALARM … / MiniflareCoreError ERR_RUNTIME_FAILURE
+ * Opt in only when you need CF bindings locally:
+ *   OPEN_NEXT_CLOUDFLARE_DEV=1 npm run dev
+ * (or `npm run dev:cf`)
+ */
+if (process.env.OPEN_NEXT_CLOUDFLARE_DEV === "1") {
   initOpenNextCloudflareForDev();
 }

@@ -11,7 +11,8 @@
     "wrangler": "4.80.0"
   },
   "scripts": {
-    "dev": "NODE_OPTIONS='--max-old-space-size=4096' next dev",
+    "dev": "NODE_OPTIONS='--max-old-space-size=4096' next dev -H 0.0.0.0 -p 3000",
+    "dev:cf": "OPEN_NEXT_CLOUDFLARE_DEV=1 NODE_OPTIONS='--max-old-space-size=4096' next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "build:cf": "node scripts/strip-cf-oversized-assets.mjs && opennextjs-cloudflare build",
     "deploy:cf": "OPEN_NEXT_DEPLOY=true wrangler deploy",
@@ -19,6 +20,8 @@
     "lint": "eslint",
     "verify:seo": "node scripts/verify-seo-master.mjs",
     "crawl:smoke": "node scripts/crawl-smoke.mjs",
+    "http:parallel-smoke": "node scripts/parallel-http-smoke.mjs",
+    "http:server-error-smoke": "bash scripts/server-error-smoke.sh",
     "favicons:generate": "node scripts/generate-favicon-ico.mjs",
     "favicons:purge-cf": "node scripts/purge-favicon-cache.mjs",
     "images:redirect-map": "node scripts/generate-image-redirect-map.mjs",
