@@ -22,13 +22,7 @@
       "service": "reunion-web"
     }
   ],
-  // Create once: npx wrangler r2 bucket create reunion-web-next-cache
-  "r2_buckets": [
-    {
-      "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "reunion-web-next-cache"
-    }
-  ],
+  // R2 cache removed — needs card even on free tier. Using static-assets incremental cache instead.
   "durable_objects": {
     "bindings": [
       {
