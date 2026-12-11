@@ -4,11 +4,7 @@
   "name": "reunion-web",
   "compatibility_date": "2024-12-30",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // Workers Paid: raise CPU budget so SSR/ISR bursts do not hit error 1102.
-  // Free plan ignores/rejects this — upgrade required (owner approval).
-  "limits": {
-    "cpu_ms": 30000
-  },
+  // cpu_ms limits require Workers Paid — omitted for Free plan deploys.
   "observability": {
     "enabled": true
   },
