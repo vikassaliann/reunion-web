@@ -5,14 +5,8 @@ import { ContactProvider } from '@/components/ContactContext'
 import { PartnerProvider } from '@/components/PartnerContext'
 import { EnquiryProvider } from '@/components/EnquiryContext'
 
-import nextDynamic from 'next/dynamic'
-
-const GoldScrollShimmer = nextDynamic(() => import('@/components/GoldScrollShimmer'), {
-  ssr: false,
-})
-const StickyWhatsApp = nextDynamic(() => import('@/components/StickyWhatsApp'), {
-  ssr: false,
-})
+import GoldScrollShimmer from '@/components/GoldScrollShimmer'
+import StickyWhatsApp from '@/components/StickyWhatsApp'
 import { getKeywordSeo } from '@/data/keywordGuide'
 import {
   REUNION_CONTACT_EMAIL,
