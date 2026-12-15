@@ -14,6 +14,14 @@ const fixFirstImageRedirects = (imageRedirects.renames ?? [])
 const nextConfig: NextConfig = {
   // Allow both localhost and 127.0.0.1 for HMR / client hydration in dev.
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  // Client router cache: keep visited pages in memory so back/forward & revisit
+  // reuse the already-loaded route instead of refetching immediately.
+  experimental: {
+    staleTimes: {
+      dynamic: 60,
+      static: 300,
+    },
+  },
   // Avoid /_next/image CPU work inside the Cloudflare Worker (error 1102).
   // Assets are already WebP under /public; serve them as static files.
   images: {

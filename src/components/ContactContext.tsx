@@ -250,15 +250,21 @@ function ContactOverlayUI({ isOpen, onClose }: { isOpen: boolean; onClose: () =>
 
 export function ContactProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    // Inspect mode unlocked for development
-  }, []);
+  const [hasOpened, setHasOpened] = useState(false);
 
   return (
-    <ContactCtx.Provider value={{ open: () => setIsOpen(true) }}>
+    <ContactCtx.Provider
+      value={{
+        open: () => {
+          setHasOpened(true);
+          setIsOpen(true);
+        },
+      }}
+    >
       {children}
-      <ContactOverlayUI isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      {hasOpened ? (
+        <ContactOverlayUI isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      ) : null}
     </ContactCtx.Provider>
   );
 }

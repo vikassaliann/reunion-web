@@ -71,16 +71,16 @@ export default function Footer({ variant = "default", hidePartner = false }: Foo
     return (
       <footer className="bg-[#080808] border-t border-[#C9A84C]/20 px-6 md:px-20 py-16 w-full">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          <Link href="/" className="group flex-shrink-0">
+          <Link prefetch={false} href="/" className="group flex-shrink-0">
             <Logo className="h-14 w-14 transition-opacity group-hover:opacity-80" />
           </Link>
           <div className="flex flex-wrap gap-8">
-            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/about">About Us</Link>
+            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" prefetch={false} href="/about">About Us</Link>
             {!hidePartner ? (
-              <Link href="/partner-with-us" className="font-futura text-sm text-[#C9A84C] hover:text-white transition-colors">Partner With Us</Link>
+              <Link prefetch={false} href="/partner-with-us" className="font-futura text-sm text-[#C9A84C] hover:text-white transition-colors">Partner With Us</Link>
             ) : null}
-            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/privacy-policy">Privacy Policy</Link>
-            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" href="/terms-and-conditions">Terms of Service</Link>
+            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" prefetch={false} href="/privacy-policy">Privacy Policy</Link>
+            <Link className="font-futura text-sm text-white/50 hover:text-[#C9A84C] transition-colors" prefetch={false} href="/terms-and-conditions">Terms of Service</Link>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p className="font-futura text-[10px] text-white/40 uppercase tracking-[0.2em] whitespace-nowrap">
@@ -101,12 +101,12 @@ export default function Footer({ variant = "default", hidePartner = false }: Foo
           <p className="font-futura text-[10px] text-[#C9A84C] tracking-[0.3em] uppercase">Explore</p>
           <ul className="space-y-4">
             {!hidePartner ? (
-              <li><Link href="/partner-with-us" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider">Partner With Us</Link></li>
+              <li><Link prefetch={false} href="/partner-with-us" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider">Partner With Us</Link></li>
             ) : null}
-            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/about">Our Story</Link></li>
-            <li><Link href="/contact" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider text-left">Contact Us</Link></li>
-            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/terms-and-conditions">Terms & Conditions</Link></li>
-            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" href="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" prefetch={false} href="/about">Our Story</Link></li>
+            <li><Link prefetch={false} href="/contact" className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider text-left">Contact Us</Link></li>
+            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" prefetch={false} href="/terms-and-conditions">Terms & Conditions</Link></li>
+            <li><Link className="font-futura text-xs text-white/50 hover:text-white transition-colors tracking-wider" prefetch={false} href="/privacy-policy">Privacy Policy</Link></li>
           </ul>
         </div>
 

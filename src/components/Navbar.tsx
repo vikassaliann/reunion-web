@@ -174,7 +174,7 @@ export default function Navbar({ hidePartner = false }: { hidePartner?: boolean 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 w-full z-[70] transition-all duration-500 ${
           scrolled
             ? "bg-black/70 backdrop-blur-md shadow-2xl"
             : "bg-transparent"
@@ -260,7 +260,7 @@ export default function Navbar({ hidePartner = false }: { hidePartner?: boolean 
 
       {/* ── Mobile Menu Overlay ── */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-[60] lg:hidden transition-all duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         style={{ background: "#050505" }}

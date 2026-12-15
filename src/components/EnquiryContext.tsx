@@ -1,7 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import ContactForm from "./ContactForm";
+
+const ContactForm = dynamic(() => import("./ContactForm"), {
+  ssr: false,
+  loading: () => (
+    <div className="py-16 text-center font-futura text-xs tracking-[0.2em] text-white/40 uppercase">
+      Loading enquiry…
+    </div>
+  ),
+});
 
 export type EnquiryDraft = {
   preference?: string;
@@ -102,6 +111,7 @@ function EnquiryOverlayUI({
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [draft, setDraft] = useState<EnquiryDraft>({});
 
   return (
@@ -120,13 +130,17 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
           } else {
             setDraft({});
           }
+          setHasOpened(true);
           setIsOpen(true);
         },
         close: () => setIsOpen(false),
       }}
     >
       {children}
-      <EnquiryOverlayUI isOpen={isOpen} onClose={() => setIsOpen(false)} draft={draft} />
+      {/* Mount once opened; keep mounted so reopen uses cached chunk/UI */}
+      {hasOpened ? (
+        <EnquiryOverlayUI isOpen={isOpen} onClose={() => setIsOpen(false)} draft={draft} />
+      ) : null}
     </EnquiryCtx.Provider>
   );
 }

@@ -359,14 +359,18 @@ function PartnerOverlayUI({ isOpen, onClose }: { isOpen: boolean; onClose: () =>
 
 export function PartnerProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
 
-  const open = () => setIsOpen(true);
+  const open = () => {
+    setHasOpened(true);
+    setIsOpen(true);
+  };
   const close = () => setIsOpen(false);
 
   return (
     <PartnerContext.Provider value={{ isOpen, open, close }}>
       {children}
-      <PartnerOverlayUI isOpen={isOpen} onClose={close} />
+      {hasOpened ? <PartnerOverlayUI isOpen={isOpen} onClose={close} /> : null}
     </PartnerContext.Provider>
   );
 }
